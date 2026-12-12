@@ -1,0 +1,91 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Mail, Send } from 'lucide-react';
+import { Logo } from '../components/common/Logo';
+import { Input } from '../components/common/Input';
+import { Button } from '../components/common/Button';
+import { sendPasswordResetEmail } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
+import { validateEmail } from '../utils/validators';
+
+export default function ForgotPassword() {
+  const { isSupabaseConfigured } = useAuth();
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    const err = validateEmail(email);
+    if (err) {
+      setError(err);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await sendPasswordResetEmail(email);
+      setSent(true);
+    } catch (e2) {
+      setError(e2.message || 'Unable to send reset email.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen cs-ambient-bg flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-[32px] cs-glass-strong cs-neon-border p-8 space-y-6">
+        <Logo />
+        <div>
+          <h1 className="text-2xl font-display font-bold text-white">Reset your password</h1>
+          <p className="text-sm text-[#A79DBB] mt-1">
+            We&apos;ll send a secure password recovery link to your email address.
+          </p>
+        </div>
+
+        {sent ? (
+          <div className="rounded-2xl bg-emerald-500/15 border border-emerald-400/30 p-4 text-sm text-emerald-100">
+            Recovery instructions sent to <span className="font-semibold text-white">{email}</span>.
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              label="Account email"
+              type="email"
+              icon={Mail}
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            {error && (
+              <div className="rounded-2xl bg-rose-500/15 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200">
+                {error}
+              </div>
+            )}
+            <Button
+              type="submit"
+              loading={loading}
+              disabled={!isSupabaseConfigured}
+              className="w-full"
+              size="lg"
+            >
+              <Send className="w-4 h-4" />
+              Send Recovery Link
+            </Button>
+          </form>
+        )}
+
+        <Link
+          to="/login"
+          className="inline-flex items-center gap-2 text-xs text-[#A79DBB] hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to Sign In
+        </Link>
+      </div>
+    </div>
+  );
+}
