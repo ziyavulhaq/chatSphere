@@ -42,12 +42,12 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen cs-ambient-bg flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-[32px] cs-glass-strong cs-neon-border p-8 space-y-6">
+    <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-[28px] bg-[#FFFFFF] border border-[#E2E8F0] p-8 space-y-6">
         <Logo />
         <div>
-          <h1 className="text-2xl font-display font-bold text-white">Choose a new password</h1>
-          <p className="text-sm text-[#A79DBB] mt-1">
+          <h1 className="text-2xl font-display font-bold text-[#0F172A]">Choose a new password</h1>
+          <p className="text-sm text-[#64748B] mt-1">
             Use at least 8 characters to keep your ChatSphere account secure.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function ResetPassword() {
             onChange={(e) => setConfirm(e.target.value)}
           />
           {error && (
-            <div className="rounded-2xl bg-rose-500/15 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200">
+            <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700">
               {error}
             </div>
           )}

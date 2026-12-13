@@ -85,9 +85,9 @@ export function CommentsModal({ isOpen, onClose, post = null, reel = null, onCom
       <div className="space-y-4">
         <div className="max-h-80 overflow-y-auto space-y-3 pr-1">
           {loading ? (
-            <p className="text-xs text-[#A79DBB] text-center py-6">Loading comments...</p>
+            <p className="text-xs text-[#64748B] text-center py-6">Loading comments...</p>
           ) : topLevel.length === 0 ? (
-            <p className="text-xs text-[#A79DBB] text-center py-6">
+            <p className="text-xs text-[#64748B] text-center py-6">
               No comments yet. Start the conversation!
             </p>
           ) : (
@@ -113,26 +113,26 @@ export function CommentsModal({ isOpen, onClose, post = null, reel = null, onCom
         </div>
 
         {replyTarget && (
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#8957FF]/15 text-xs text-[#D8C7FF]">
+          <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#2563EB]">
             <span>Replying to @{replyTarget.author?.username}</span>
-            <button onClick={() => setReplyTarget(null)} className="hover:text-white">
+            <button onClick={() => setReplyTarget(null)} className="hover:underline">
               Cancel
             </button>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-2 border-t border-white/10">
+        <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-2 border-t border-[#E2E8F0]">
           <input
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={replyTarget ? 'Write a reply...' : 'Add a comment...'}
-            className="flex-1 rounded-2xl bg-[#130C26] border border-white/10 px-4 py-2.5 text-xs text-white placeholder-[#7A6F93] outline-none focus:border-[#8957FF]"
+            className="flex-1 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] px-4 py-2.5 text-xs text-[#0F172A] placeholder-[#64748B] outline-none focus:border-[#2563EB]"
           />
           <button
             type="submit"
             disabled={!text.trim() || submitting}
-            className="p-2.5 rounded-2xl cs-gradient-btn text-white disabled:opacity-40"
+            className="p-2.5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-40 transition-colors"
           >
             <Send className="w-4 h-4" />
           </button>
@@ -150,23 +150,23 @@ function CommentItem({ comment, onLike, onReply }) {
         name={comment.author?.username}
         size="xs"
       />
-      <div className="flex-1 min-w-0 rounded-2xl bg-white/[0.04] px-3 py-2">
+      <div className="flex-1 min-w-0 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0] px-3 py-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-white">@{comment.author?.username}</span>
-          <span className="text-[10px] text-[#A79DBB]">{formatRelativeTime(comment.created_at)}</span>
+          <span className="text-xs font-semibold text-[#0F172A]">@{comment.author?.username}</span>
+          <span className="text-[10px] text-[#64748B]">{formatRelativeTime(comment.created_at)}</span>
         </div>
-        <p className="text-xs text-white/90 mt-0.5 break-words">{comment.content}</p>
-        <div className="flex items-center gap-3 mt-1.5 text-[11px] text-[#A79DBB]">
+        <p className="text-xs text-[#0F172A] mt-0.5 break-words">{comment.content}</p>
+        <div className="flex items-center gap-3 mt-1.5 text-[11px] text-[#64748B]">
           <button
             onClick={onLike}
             className={`inline-flex items-center gap-1 ${
-              comment.isLiked ? 'text-[#E64BAA]' : 'hover:text-white'
+              comment.isLiked ? 'text-rose-600' : 'hover:text-[#0F172A]'
             }`}
           >
             <Heart className={`w-3 h-3 ${comment.isLiked ? 'fill-current' : ''}`} />
             {comment.likes_count || 0}
           </button>
-          <button onClick={onReply} className="inline-flex items-center gap-1 hover:text-white">
+          <button onClick={onReply} className="inline-flex items-center gap-1 hover:text-[#0F172A]">
             <Reply className="w-3 h-3" />
             Reply
           </button>

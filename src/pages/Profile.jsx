@@ -172,7 +172,7 @@ export default function Profile() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto p-6">
-        <div className="h-56 rounded-3xl bg-white/5 animate-pulse" />
+        <div className="h-56 rounded-3xl bg-[#E2E8F0]/60 animate-pulse" />
       </div>
     );
   }
@@ -196,7 +196,7 @@ export default function Profile() {
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-10">
       {/* Profile Header Card */}
-      <GlassCard className="p-6 sm:p-8 cs-neon-border">
+      <GlassCard className="p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <Avatar
             src={viewedProfile.avatar_url}
@@ -210,16 +210,16 @@ export default function Profile() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-display font-bold text-white">
+                  <h1 className="text-2xl font-display font-bold text-[#0F172A]">
                     {viewedProfile.full_name || viewedProfile.username}
                   </h1>
                   {viewedProfile.is_private && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-[#D8C7FF]">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[11px] text-[#64748B]">
                       <Lock className="w-3 h-3" /> Private
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-[#A79DBB]">@{viewedProfile.username}</p>
+                <p className="text-sm text-[#64748B]">@{viewedProfile.username}</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -289,29 +289,29 @@ export default function Profile() {
             </div>
 
             {viewedProfile.bio && (
-              <p className="text-sm text-white/90 leading-relaxed whitespace-pre-wrap">
+              <p className="text-sm text-[#0F172A] leading-relaxed whitespace-pre-wrap">
                 {viewedProfile.bio}
               </p>
             )}
 
             <div className="flex items-center gap-6 pt-1 text-sm">
               <div>
-                <span className="font-bold text-white">{viewedProfile.postsCount}</span>{' '}
-                <span className="text-[#A79DBB]">posts</span>
+                <span className="font-bold text-[#0F172A]">{viewedProfile.postsCount}</span>{' '}
+                <span className="text-[#64748B]">posts</span>
               </div>
               <button
                 onClick={() => openFollowList('followers')}
                 className="hover:underline text-left"
               >
-                <span className="font-bold text-white">{viewedProfile.followersCount}</span>{' '}
-                <span className="text-[#A79DBB]">followers</span>
+                <span className="font-bold text-[#0F172A]">{viewedProfile.followersCount}</span>{' '}
+                <span className="text-[#64748B]">followers</span>
               </button>
               <button
                 onClick={() => openFollowList('following')}
                 className="hover:underline text-left"
               >
-                <span className="font-bold text-white">{viewedProfile.followingCount}</span>{' '}
-                <span className="text-[#A79DBB]">following</span>
+                <span className="font-bold text-[#0F172A]">{viewedProfile.followingCount}</span>{' '}
+                <span className="text-[#64748B]">following</span>
               </button>
             </div>
           </div>
@@ -329,13 +329,13 @@ export default function Profile() {
         </GlassCard>
       ) : (
         <>
-          <div className="flex items-center gap-2 border-b border-white/10 pb-2">
+          <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
             <button
               onClick={() => setActiveTab('posts')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-colors ${
                 activeTab === 'posts'
-                  ? 'cs-active-chat text-white'
-                  : 'text-[#A79DBB] hover:text-white'
+                  ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                  : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
               }`}
             >
               <Grid3X3 className="w-4 h-4" />
@@ -345,8 +345,8 @@ export default function Profile() {
               onClick={() => setActiveTab('reels')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-colors ${
                 activeTab === 'reels'
-                  ? 'cs-active-chat text-white'
-                  : 'text-[#A79DBB] hover:text-white'
+                  ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                  : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
               }`}
             >
               <Film className="w-4 h-4" />
@@ -357,8 +357,8 @@ export default function Profile() {
                 onClick={() => setActiveTab('saved')}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-colors ${
                   activeTab === 'saved'
-                    ? 'cs-active-chat text-white'
-                    : 'text-[#A79DBB] hover:text-white'
+                    ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]'
+                    : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
                 }`}
               >
                 <Bookmark className="w-4 h-4" />
@@ -373,7 +373,7 @@ export default function Profile() {
 
           {activeTab === 'reels' &&
             (reels.length === 0 ? (
-              <GlassCard className="p-10 text-center text-sm text-[#A79DBB]">
+              <GlassCard className="p-10 text-center text-sm text-[#64748B]">
                 No reels uploaded yet.
               </GlassCard>
             ) : (
@@ -382,7 +382,7 @@ export default function Profile() {
                   <Link
                     key={r.id}
                     to="/reels"
-                    className="aspect-[9/14] rounded-3xl overflow-hidden cs-glass border border-white/10"
+                    className="aspect-[9/14] rounded-3xl overflow-hidden bg-slate-900 border border-[#E2E8F0]"
                   >
                     <video
                       src={r.video_url}
@@ -411,7 +411,7 @@ export default function Profile() {
                 name={editForm.full_name || editForm.username}
                 size="lg"
               />
-              <span className="absolute -bottom-1 -right-1 p-1.5 rounded-full cs-gradient-btn text-white">
+              <span className="absolute -bottom-1 -right-1 p-1.5 rounded-full bg-[#2563EB] text-white ring-2 ring-[#FFFFFF]">
                 <Camera className="w-3.5 h-3.5" />
               </span>
               <input
@@ -421,7 +421,7 @@ export default function Profile() {
                 className="hidden"
               />
             </label>
-            <p className="text-xs text-[#A79DBB]">Tap avatar to upload a new profile photo</p>
+            <p className="text-xs text-[#64748B]">Tap avatar to upload a new profile photo</p>
           </div>
 
           <Input
@@ -441,10 +441,10 @@ export default function Profile() {
             onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
           />
 
-          <label className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.04] border border-white/10 cursor-pointer">
+          <label className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] cursor-pointer">
             <div>
-              <p className="text-sm font-medium text-white">Private Account</p>
-              <p className="text-xs text-[#A79DBB]">
+              <p className="text-sm font-medium text-[#0F172A]">Private Account</p>
+              <p className="text-xs text-[#64748B]">
                 Approve follow requests before people see your posts
               </p>
             </div>
@@ -452,7 +452,7 @@ export default function Profile() {
               type="checkbox"
               checked={editForm.is_private}
               onChange={(e) => setEditForm({ ...editForm, is_private: e.target.checked })}
-              className="w-4 h-4 accent-[#8957FF]"
+              className="w-4 h-4 accent-[#2563EB]"
             />
           </label>
 
@@ -475,19 +475,19 @@ export default function Profile() {
       >
         <div className="space-y-2 max-h-80 overflow-y-auto">
           {followModal.users.length === 0 ? (
-            <p className="text-xs text-[#A79DBB] text-center py-6">List is empty.</p>
+            <p className="text-xs text-[#64748B] text-center py-6">List is empty.</p>
           ) : (
             followModal.users.map((u) => (
               <Link
                 key={u.id}
                 to={`/profile/${u.username}`}
                 onClick={() => setFollowModal({ open: false, mode: 'followers', users: [] })}
-                className="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-white/[0.06]"
+                className="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-[#F1F5F9]"
               >
                 <Avatar src={u.avatar_url} name={u.full_name || u.username} size="sm" />
                 <div>
-                  <p className="text-sm font-semibold text-white">{u.full_name || u.username}</p>
-                  <p className="text-xs text-[#A79DBB]">@{u.username}</p>
+                  <p className="text-sm font-semibold text-[#0F172A]">{u.full_name || u.username}</p>
+                  <p className="text-xs text-[#64748B]">@{u.username}</p>
                 </div>
               </Link>
             ))
@@ -501,7 +501,7 @@ export default function Profile() {
 function MediaGrid({ items, emptyLabel }) {
   if (!items.length) {
     return (
-      <GlassCard className="p-10 text-center text-sm text-[#A79DBB]">{emptyLabel}</GlassCard>
+      <GlassCard className="p-10 text-center text-sm text-[#64748B]">{emptyLabel}</GlassCard>
     );
   }
 
@@ -512,7 +512,7 @@ function MediaGrid({ items, emptyLabel }) {
         return (
           <div
             key={post.id}
-            className="relative aspect-square rounded-3xl overflow-hidden cs-glass border border-white/10 flex items-center justify-center p-4"
+            className="relative aspect-square rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-center p-4"
           >
             {thumb ? (
               <img
@@ -522,7 +522,7 @@ function MediaGrid({ items, emptyLabel }) {
                 className="absolute inset-0 w-full h-full object-cover"
               />
             ) : (
-              <p className="text-xs text-white/85 line-clamp-5 text-center">{post.caption}</p>
+              <p className="text-xs text-[#0F172A] line-clamp-5 text-center">{post.caption}</p>
             )}
           </div>
         );

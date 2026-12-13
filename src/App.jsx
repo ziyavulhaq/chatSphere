@@ -22,8 +22,8 @@ const Settings = lazy(() => import('./pages/Settings'));
 
 function FullScreenSpinner() {
   return (
-    <div className="min-h-screen cs-ambient-bg flex items-center justify-center">
-      <div className="w-10 h-10 rounded-full border-2 border-[#8957FF] border-t-transparent animate-spin" />
+    <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+      <div className="w-10 h-10 rounded-full border-2 border-[#2563EB] border-t-transparent animate-spin" />
     </div>
   );
 }

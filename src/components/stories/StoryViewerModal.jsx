@@ -18,7 +18,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 
-const STORY_REACTIONS = ['❤️', '🔥', '😂', '😮', '👏', '💜'];
+const STORY_REACTIONS = ['❤️', '🔥', '😂', '😮', '👏', '💙'];
 
 export function StoryViewerModal({ group, onClose, onRefresh }) {
   const { user } = useAuth();
@@ -107,18 +107,18 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#080312]/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-      <div className="relative w-full max-w-md h-[88vh] max-h-[780px] rounded-[28px] overflow-hidden bg-[#17102D] border border-white/15 shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 bg-[#0F172A]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div className="relative w-full max-w-md h-[88vh] max-h-[780px] rounded-[28px] overflow-hidden bg-[#FFFFFF] border border-[#E2E8F0] flex flex-col">
         {/* Progress Bars */}
         <div className="absolute top-3 left-3 right-3 z-20 flex gap-1.5">
           {stories.map((s, idx) => (
-            <div key={s.id} className="h-1 flex-1 rounded-full bg-white/25 overflow-hidden">
+            <div key={s.id} className="h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
                   idx < index
                     ? 'w-full bg-white'
                     : idx === index
-                    ? 'w-full bg-gradient-to-r from-[#8957FF] to-[#E64BAA]'
+                    ? 'w-full bg-[#2563EB]'
                     : 'w-0'
                 }`}
               />
@@ -135,10 +135,10 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
               size="sm"
             />
             <div>
-              <p className="text-sm font-semibold text-white drop-shadow">
+              <p className="text-sm font-semibold text-white">
                 {group.author?.username}
               </p>
-              <p className="text-[11px] text-white/75">
+              <p className="text-[11px] text-white/80">
                 {formatRelativeTime(current.created_at)}
               </p>
             </div>
@@ -149,14 +149,14 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
               <button
                 onClick={handleDelete}
                 title="Delete story"
-                className="p-2 rounded-full bg-black/40 text-white hover:bg-rose-500/50 transition-colors"
+                className="p-2 rounded-full bg-black/50 text-white hover:bg-rose-600/80 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             )}
             <button
               onClick={onClose}
-              className="p-2 rounded-full bg-black/40 text-white hover:bg-white/20 transition-colors"
+              className="p-2 rounded-full bg-black/50 text-white hover:bg-black/75 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -164,7 +164,7 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
         </div>
 
         {/* Media Canvas */}
-        <div className="relative flex-1 bg-black flex items-center justify-center overflow-hidden">
+        <div className="relative flex-1 bg-slate-950 flex items-center justify-center overflow-hidden">
           {current.media_type === 'video' ? (
             <video
               src={current.media_url}
@@ -186,13 +186,13 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
           )}
 
           {current.emoji_overlay && (
-            <div className="absolute top-20 right-6 text-5xl drop-shadow-xl pointer-events-none">
+            <div className="absolute top-20 right-6 text-5xl pointer-events-none">
               {current.emoji_overlay}
             </div>
           )}
 
           {current.caption && (
-            <div className="absolute bottom-4 left-4 right-4 px-4 py-2.5 rounded-2xl bg-black/60 backdrop-blur-md text-sm text-white text-center">
+            <div className="absolute bottom-4 left-4 right-4 px-4 py-2.5 rounded-2xl bg-black/65 text-sm text-white text-center">
               {current.caption}
             </div>
           )}
@@ -216,24 +216,24 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
         </div>
 
         {/* Footer: Owner Viewers or Viewer Reactions & Reply */}
-        <div className="p-3.5 bg-[#1B1233] border-t border-white/10 space-y-2.5">
+        <div className="p-3.5 bg-[#FFFFFF] border-t border-[#E2E8F0] space-y-2.5">
           {isOwn ? (
             <div>
               <button
                 onClick={() => setShowViewers((p) => !p)}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-2xl bg-white/5 hover:bg-white/10 text-xs text-white"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] hover:bg-[#F1F5F9] text-xs text-[#0F172A]"
               >
-                <span className="flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-[#B794FF]" />
+                <span className="flex items-center gap-2 font-medium">
+                  <Eye className="w-4 h-4 text-[#2563EB]" />
                   {current.views?.length || 0} viewers
                 </span>
-                <span className="text-[#A79DBB]">{showViewers ? 'Hide' : 'View list'}</span>
+                <span className="text-[#64748B]">{showViewers ? 'Hide' : 'View list'}</span>
               </button>
 
               {showViewers && (
                 <div className="mt-2 max-h-36 overflow-y-auto space-y-1.5">
                   {(current.views || []).length === 0 ? (
-                    <p className="text-xs text-[#A79DBB] text-center py-2">No views yet</p>
+                    <p className="text-xs text-[#64748B] text-center py-2">No views yet</p>
                   ) : (
                     current.views.map((v) => (
                       <div key={v.id} className="flex items-center justify-between px-2 py-1">
@@ -243,7 +243,7 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
                             name={v.viewer?.username}
                             size="xs"
                           />
-                          <span className="text-xs text-white">@{v.viewer?.username}</span>
+                          <span className="text-xs font-medium text-[#0F172A]">@{v.viewer?.username}</span>
                         </div>
                         {v.reaction && <span className="text-base">{v.reaction}</span>}
                       </div>
@@ -272,12 +272,12 @@ export function StoryViewerModal({ group, onClose, onRefresh }) {
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder={`Reply to ${group.author?.username}...`}
-                  className="flex-1 rounded-2xl bg-[#110A22] border border-white/10 px-3.5 py-2 text-xs text-white placeholder-[#7A6F93] outline-none focus:border-[#8957FF]"
+                  className="flex-1 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] px-3.5 py-2 text-xs text-[#0F172A] placeholder-[#64748B] outline-none focus:border-[#2563EB]"
                 />
                 <button
                   type="submit"
                   disabled={!replyText.trim() || sending}
-                  className="p-2 rounded-2xl cs-gradient-btn text-white disabled:opacity-40"
+                  className="p-2 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-40"
                 >
                   <Send className="w-4 h-4" />
                 </button>

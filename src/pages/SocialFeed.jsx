@@ -81,8 +81,8 @@ export default function SocialFeed() {
     <div className="max-w-2xl mx-auto space-y-5 pb-10">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-display font-bold text-white">Social Feed</h1>
-          <p className="text-xs text-[#A79DBB]">Stories, moments, and creative updates</p>
+          <h1 className="text-2xl font-display font-bold text-[#0F172A]">Social Feed</h1>
+          <p className="text-xs text-[#64748B]">Stories, moments, and creative updates</p>
         </div>
         <Button onClick={() => setShowCreatePost(true)}>
           <Plus className="w-4 h-4" />
@@ -99,7 +99,7 @@ export default function SocialFeed() {
       {loading ? (
         <FeedSkeleton />
       ) : posts.length === 0 ? (
-        <div className="rounded-3xl cs-glass">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0]">
           <EmptyState
             icon={Sparkles}
             title="Your feed is waiting"

@@ -8,7 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { validateUploadFile } from '../../utils/validators';
 
-const STORY_EMOJIS = ['', '✨', '🔥', '💜', '🎉', '🌙', '💫', '🎧'];
+const STORY_EMOJIS = ['', '✨', '🔥', '💙', '🎉', '🌙', '💫', '🎧'];
 
 export function AddStoryModal({ isOpen, onClose, onCreated }) {
   const { user } = useAuth();
@@ -68,10 +68,10 @@ export function AddStoryModal({ isOpen, onClose, onCreated }) {
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {!preview ? (
-          <label className="flex flex-col items-center justify-center h-60 rounded-3xl border-2 border-dashed border-white/15 hover:border-[#8957FF]/60 bg-[#130C26]/70 cursor-pointer transition-colors">
-            <ImagePlus className="w-10 h-10 text-[#8957FF] mb-2" />
-            <p className="text-sm font-medium text-white">Choose a photo or short video</p>
-            <p className="text-xs text-[#A79DBB] mt-1">JPG, PNG, WebP, MP4 or WebM</p>
+          <label className="flex flex-col items-center justify-center h-60 rounded-3xl border-2 border-dashed border-[#E2E8F0] hover:border-[#2563EB] bg-[#FAFAFA] cursor-pointer transition-colors">
+            <ImagePlus className="w-10 h-10 text-[#2563EB] mb-2" />
+            <p className="text-sm font-medium text-[#0F172A]">Choose a photo or short video</p>
+            <p className="text-xs text-[#64748B] mt-1">JPG, PNG, WebP, MP4 or WebM</p>
             <input
               type="file"
               accept="image/*,video/*"
@@ -80,16 +80,16 @@ export function AddStoryModal({ isOpen, onClose, onCreated }) {
             />
           </label>
         ) : (
-          <div className="relative rounded-3xl overflow-hidden bg-black/50 max-h-72 flex items-center justify-center border border-white/10">
+          <div className="relative rounded-3xl overflow-hidden bg-slate-950 max-h-72 flex items-center justify-center border border-[#E2E8F0]">
             {file?.type.startsWith('video/') ? (
               <video src={preview} controls className="max-h-72 w-full object-contain" />
             ) : (
               <img src={preview} alt="Story preview" className="max-h-72 w-full object-contain" />
             )}
             {emoji && (
-              <span className="absolute top-4 right-4 text-4xl drop-shadow-lg">{emoji}</span>
+              <span className="absolute top-4 right-4 text-4xl">{emoji}</span>
             )}
-            <label className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl cs-glass-strong text-xs text-white cursor-pointer">
+            <label className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs font-medium text-[#0F172A] cursor-pointer">
               Change media
               <input
                 type="file"
@@ -109,8 +109,8 @@ export function AddStoryModal({ isOpen, onClose, onCreated }) {
         />
 
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-[#A79DBB] flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#E64BAA]" />
+          <label className="text-xs font-medium text-[#0F172A] flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
             Mood Emoji Sticker
           </label>
           <div className="flex flex-wrap gap-2">
@@ -121,8 +121,8 @@ export function AddStoryModal({ isOpen, onClose, onCreated }) {
                 onClick={() => setEmoji(em)}
                 className={`px-3 py-1.5 rounded-xl text-sm border transition-colors ${
                   emoji === em
-                    ? 'cs-active-chat text-white'
-                    : 'bg-[#130C26] border-white/10 text-[#A79DBB] hover:text-white'
+                    ? 'bg-[#EFF6FF] border-[#2563EB] text-[#2563EB] font-medium'
+                    : 'bg-[#FFFFFF] border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
                 {em || 'None'}

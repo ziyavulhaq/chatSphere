@@ -38,9 +38,9 @@ export default function Stories() {
     <div className="max-w-5xl mx-auto space-y-6 pb-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-white">Stories</h1>
-          <p className="text-xs text-[#A79DBB] flex items-center gap-1.5 mt-0.5">
-            <Clock className="w-3.5 h-3.5 text-[#E64BAA]" />
+          <h1 className="text-2xl font-display font-bold text-[#0F172A]">Stories</h1>
+          <p className="text-xs text-[#64748B] flex items-center gap-1.5 mt-0.5">
+            <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
             Ephemeral photo &amp; video moments that automatically expire after 24 hours
           </p>
         </div>
@@ -53,11 +53,11 @@ export default function Stories() {
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="aspect-[9/14] rounded-3xl bg-white/5 animate-pulse" />
+            <div key={i} className="aspect-[9/14] rounded-3xl bg-[#E2E8F0]/60 animate-pulse" />
           ))}
         </div>
       ) : groups.length === 0 ? (
-        <div className="rounded-3xl cs-glass">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0]">
           <EmptyState
             icon={CircleDot}
             title="No active stories right now"
@@ -73,7 +73,7 @@ export default function Stories() {
               <button
                 key={group.userId}
                 onClick={() => setActiveGroup(group)}
-                className="group relative aspect-[9/14] rounded-3xl overflow-hidden cs-glass border border-white/10 text-left"
+                className="group relative aspect-[9/14] rounded-3xl overflow-hidden bg-[#FFFFFF] border border-[#E2E8F0] text-left"
               >
                 {latest?.media_type === 'video' ? (
                   <video
@@ -89,7 +89,7 @@ export default function Stories() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D061A]/90 via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/25" />
 
                 <div className="absolute top-3 left-3">
                   <Avatar
@@ -102,7 +102,7 @@ export default function Stories() {
                 </div>
 
                 {group.isOwn && (
-                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/50 text-[10px] text-white flex items-center gap-1">
+                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/55 text-[10px] text-white flex items-center gap-1">
                     <Eye className="w-3 h-3" />
                     {latest?.views?.length || 0}
                   </div>
@@ -112,7 +112,7 @@ export default function Stories() {
                   <p className="text-sm font-semibold text-white truncate">
                     {group.isOwn ? 'Your Story' : group.author?.full_name || group.author?.username}
                   </p>
-                  <p className="text-[11px] text-white/75">
+                  <p className="text-[11px] text-white/80">
                     {group.stories.length} {group.stories.length === 1 ? 'clip' : 'clips'} •{' '}
                     {formatRelativeTime(latest?.created_at)}
                   </p>

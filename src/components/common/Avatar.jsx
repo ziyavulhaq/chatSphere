@@ -33,7 +33,7 @@ export function Avatar({
   const sizeClass = SIZE_MAP[size] || SIZE_MAP.md;
   const dotClass = DOT_MAP[size] || DOT_MAP.md;
 
-  const content = (
+  return (
     <div
       className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${sizeClass} ${
         onClick ? 'cursor-pointer' : ''
@@ -43,32 +43,28 @@ export function Avatar({
       {hasStory ? (
         <div
           className={`w-full h-full rounded-full p-[2px] ${
-            storyViewed
-              ? 'bg-white/20'
-              : 'cs-story-ring shadow-[0_0_16px_rgba(230,75,170,0.35)]'
+            storyViewed ? 'bg-[#E2E8F0]' : 'cs-story-ring'
           }`}
         >
-          <div className="w-full h-full rounded-full p-[2px] bg-[#10091F]">
+          <div className="w-full h-full rounded-full p-[2px] bg-[#FFFFFF]">
             <AvatarInner src={src} name={name} />
           </div>
         </div>
       ) : (
-        <div className="w-full h-full rounded-full overflow-hidden ring-1 ring-white/10 bg-[#2A1E4D]">
+        <div className="w-full h-full rounded-full overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9]">
           <AvatarInner src={src} name={name} />
         </div>
       )}
 
       {showStatus && (
         <span
-          className={`absolute bottom-0 right-0 rounded-full ring-2 ring-[#1B1233] ${dotClass} ${
-            isOnline ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]' : 'bg-[#6F6488]'
+          className={`absolute bottom-0 right-0 rounded-full ring-2 ring-[#FFFFFF] ${dotClass} ${
+            isOnline ? 'bg-emerald-500' : 'bg-[#94A3B8]'
           }`}
         />
       )}
     </div>
   );
-
-  return content;
 }
 
 function AvatarInner({ src, name }) {
@@ -83,7 +79,7 @@ function AvatarInner({ src, name }) {
     );
   }
   return (
-    <div className="w-full h-full rounded-full bg-gradient-to-br from-[#8957FF]/80 to-[#E64BAA]/80 flex items-center justify-center font-semibold text-white select-none">
+    <div className="w-full h-full rounded-full bg-[#EFF6FF] flex items-center justify-center font-semibold text-[#2563EB] select-none">
       {getInitials(name)}
     </div>
   );

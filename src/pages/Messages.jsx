@@ -1,11 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Loader2, MessageCircleHeart, Sparkles, X } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Loader2,
+  MessageCircleHeart,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { ChatListSidebar } from '../components/messaging/ChatListSidebar';
 import { ChatHeader } from '../components/messaging/ChatHeader';
 import { MessageBubble } from '../components/messaging/MessageBubble';
 import { MessageComposer } from '../components/messaging/MessageComposer';
 import { NewChatModal } from '../components/messaging/NewChatModal';
+import { CatchUpSummarySheet } from '../components/messaging/CatchUpSummarySheet';
 import { EmptyState } from '../components/common/EmptyState';
 import { Button } from '../components/common/Button';
 import { useAuth } from '../context/AuthContext';
@@ -16,6 +24,8 @@ import {
   deleteChatMessage,
   editChatMessage,
   fetchConversationMessages,
+  fetchConversationUnreadSnapshot,
+  fetchUnreadMessagesForCatchUp,
   fetchUserConversations,
   markConversationMessagesRead,
   removeConversationForUser,
@@ -23,7 +33,10 @@ import {
   toggleMessageReaction,
   updateConversationMembership,
 } from '../services/messagingService';
+import { buildGroupCatchUpSummary } from '../utils/catchUpSummary';
 import { formatDateSeparator } from '../utils/formatters';
+
+const CATCH_UP_THRESHOLD = 100;
 
 export default function Messages({ onUnreadCountChange }) {
   const { user, profile, isSupabaseConfigured } = useAuth();
@@ -47,6 +60,13 @@ export default function Messages({ onUnreadCountChange }) {
   const [showNewChat, setShowNewChat] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState('');
   const [typingUsers, setTypingUsers] = useState([]);
+
+  // Group Chat Catch-Up Summary State
+  const [catchUpBanner, setCatchUpBanner] = useState(null); // { conversationId, unreadCount, lastReadAt, groupName }
+  const [catchUpCollapsed, setCatchUpCollapsed] = useState(false);
+  const [catchUpOpen, setCatchUpOpen] = useState(false);
+  const [catchUpLoading, setCatchUpLoading] = useState(false);
+  const [catchUpSummary, setCatchUpSummary] = useState(null);
 
   const messagesEndRef = useRef(null);
   const typingChannelRef = useRef(null);
@@ -110,6 +130,22 @@ export default function Messages({ onUnreadCountChange }) {
       if (!convId || !user || !isSupabaseConfigured) return;
       setLoadingMsgs(true);
       try {
+        // Snapshot unread count & lastReadAt directly from DB before marking messages read
+        const snapshot = await fetchConversationUnreadSnapshot(convId, user.id);
+        if (snapshot && snapshot.unreadCount >= CATCH_UP_THRESHOLD) {
+          setCatchUpBanner({
+            conversationId: snapshot.conversationId,
+            unreadCount: snapshot.unreadCount,
+            lastReadAt: snapshot.lastReadAt,
+            groupName: snapshot.groupName,
+            type: snapshot.type,
+          });
+          setCatchUpCollapsed(false);
+          setCatchUpSummary(null);
+        } else {
+          setCatchUpBanner((prev) => (prev?.conversationId === convId ? prev : null));
+        }
+
         const { messages: list, hasMore } = await fetchConversationMessages(convId, { limit: 40 });
         setMessages(list);
         setHasMoreMsgs(hasMore);
@@ -134,9 +170,11 @@ export default function Messages({ onUnreadCountChange }) {
       setReplyTo(null);
       setEditingMsg(null);
       setMessageSearch('');
+      setCatchUpOpen(false);
       loadMessages(selectedId);
     } else {
       setMessages([]);
+      setCatchUpBanner(null);
     }
   }, [selectedId, loadMessages]);
 
@@ -242,6 +280,41 @@ export default function Messages({ onUnreadCountChange }) {
         name: profile?.full_name || profile?.username || 'Someone',
       },
     });
+  };
+
+  const handleOpenCatchUp = async (forceCurrentMessages = false) => {
+    if (!selectedConversation) return;
+    setCatchUpOpen(true);
+    if (!forceCurrentMessages && catchUpSummary) return;
+
+    setCatchUpLoading(true);
+    try {
+      let sourceMessages = [];
+      if (catchUpBanner && catchUpBanner.conversationId === selectedConversation.id) {
+        sourceMessages = await fetchUnreadMessagesForCatchUp(
+          catchUpBanner.conversationId,
+          catchUpBanner.lastReadAt
+        );
+      } else {
+        sourceMessages = messages;
+      }
+
+      const digest = buildGroupCatchUpSummary(
+        sourceMessages,
+        {
+          id: user?.id,
+          username: profile?.username,
+          full_name: profile?.full_name,
+        },
+        { isDirect: selectedConversation?.type === 'direct' || catchUpBanner?.type === 'direct' }
+      );
+      setCatchUpSummary(digest);
+    } catch (err) {
+      showToast(err.message || 'Unable to generate catch-up summary.', 'error');
+      setCatchUpOpen(false);
+    } finally {
+      setCatchUpLoading(false);
+    }
   };
 
   const handleLoadOlder = async () => {
@@ -370,9 +443,14 @@ export default function Messages({ onUnreadCountChange }) {
     return messages.filter((m) => (m.content || '').toLowerCase().includes(q));
   }, [messages, messageSearch]);
 
+  const showCatchUpPill =
+    Boolean(selectedConversation) &&
+    catchUpBanner?.conversationId === selectedConversation.id &&
+    catchUpBanner.unreadCount >= CATCH_UP_THRESHOLD;
+
   return (
     <div className="h-full w-full p-2 sm:p-0">
-      <div className="h-full w-full rounded-[28px] cs-glass-strong cs-neon-border overflow-hidden flex">
+      <div className="h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden flex">
         {/* Left Conversation List (hidden on mobile when a chat is active) */}
         <div className={`${selectedId ? 'hidden md:flex' : 'flex w-full md:w-auto'} h-full`}>
           <ChatListSidebar
@@ -392,7 +470,7 @@ export default function Messages({ onUnreadCountChange }) {
 
         {/* Central Chat Window */}
         <section
-          className={`flex-1 min-w-0 h-full flex flex-col bg-[#17102D]/85 ${
+          className={`relative flex-1 min-w-0 h-full flex flex-col bg-[#FAFAFA] ${
             !selectedId ? 'hidden md:flex' : 'flex'
           }`}
         >
@@ -410,6 +488,7 @@ export default function Messages({ onUnreadCountChange }) {
                 onTogglePin={handleTogglePin}
                 onToggleArchive={handleToggleArchive}
                 onDeleteOrLeave={handleDeleteOrLeave}
+                onOpenCatchUp={() => handleOpenCatchUp(true)}
               />
 
               {/* Message Thread */}
@@ -428,8 +507,8 @@ export default function Messages({ onUnreadCountChange }) {
                 )}
 
                 {loadingMsgs ? (
-                  <div className="h-full flex items-center justify-center text-[#A79DBB] gap-2 text-sm">
-                    <Loader2 className="w-5 h-5 animate-spin text-[#8957FF]" />
+                  <div className="h-full flex items-center justify-center text-[#64748B] gap-2 text-sm">
+                    <Loader2 className="w-5 h-5 animate-spin text-[#2563EB]" />
                     Loading messages...
                   </div>
                 ) : filteredMessages.length === 0 ? (
@@ -454,7 +533,7 @@ export default function Messages({ onUnreadCountChange }) {
                       <React.Fragment key={msg.id}>
                         {showDateSeparator && (
                           <div className="flex items-center justify-center my-3">
-                            <span className="px-3 py-1 rounded-full text-[11px] font-medium bg-[#21183D] border border-white/10 text-[#A79DBB]">
+                            <span className="px-3 py-1 rounded-full text-[11px] font-medium bg-[#FFFFFF] border border-[#E2E8F0] text-[#64748B]">
                               {formatDateSeparator(msg.created_at)}
                             </span>
                           </div>
@@ -484,6 +563,58 @@ export default function Messages({ onUnreadCountChange }) {
                 <div ref={messagesEndRef} />
               </div>
 
+              {/* Subtle Collapsible Floating "Catch-Up" Pill for 100+ Unread Group Messages */}
+              {showCatchUpPill && (
+                <div className="flex justify-center px-4 pb-2.5 pointer-events-none">
+                  <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] px-1.5 py-1 shadow-glass">
+                    {catchUpCollapsed ? (
+                      <button
+                        type="button"
+                        onClick={() => setCatchUpCollapsed(false)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-[#64748B] hover:text-[#0F172A] transition-colors"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                        <span>{catchUpBanner.unreadCount} unread</span>
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenCatchUp(false)}
+                          className="inline-flex items-center gap-2 px-3 py-1 rounded-full hover:bg-[#EFF6FF] transition-colors text-xs"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                          <span className="font-medium text-[#0F172A]">
+                            {catchUpBanner.unreadCount} unread
+                          </span>
+                          <span className="text-[#64748B]">·</span>
+                          <span className="font-semibold text-[#2563EB]">Summarize</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCatchUpCollapsed(true)}
+                          title="Collapse"
+                          aria-label="Collapse catch-up pill"
+                          className="p-1 rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                        >
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCatchUpBanner(null)}
+                          title="Dismiss"
+                          aria-label="Dismiss catch-up pill"
+                          className="p-1 rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+
               <MessageComposer
                 onSendMessage={handleSendMessage}
                 onTyping={emitTyping}
@@ -511,6 +642,16 @@ export default function Messages({ onUnreadCountChange }) {
         </section>
       </div>
 
+      <CatchUpSummarySheet
+        isOpen={catchUpOpen}
+        onClose={() => setCatchUpOpen(false)}
+        groupName={selectedConversation?.displayTitle || catchUpBanner?.groupName || 'Chat'}
+        unreadCount={catchUpBanner?.unreadCount || messages.length}
+        isUnreadDigest={Boolean(catchUpBanner && catchUpBanner.conversationId === selectedConversation?.id)}
+        loading={catchUpLoading}
+        summary={catchUpSummary}
+      />
+
       <NewChatModal
         isOpen={showNewChat}
         onClose={() => setShowNewChat(false)}
@@ -524,11 +665,11 @@ export default function Messages({ onUnreadCountChange }) {
       {lightboxUrl && (
         <div
           onClick={() => setLightboxUrl('')}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0F172A]/85 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <button
             onClick={() => setLightboxUrl('')}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/15 text-white hover:bg-white/25"
           >
             <X className="w-6 h-6" />
           </button>

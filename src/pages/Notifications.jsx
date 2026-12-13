@@ -30,14 +30,14 @@ import {
 import { formatRelativeTime } from '../utils/formatters';
 
 const ICON_BY_TYPE = {
-  message: { Icon: MessageCircle, tone: 'text-[#8957FF] bg-[#8957FF]/20' },
-  like: { Icon: Heart, tone: 'text-[#E64BAA] bg-[#E64BAA]/20' },
-  comment: { Icon: MessageCircle, tone: 'text-sky-400 bg-sky-400/15' },
-  follow: { Icon: UserPlus, tone: 'text-emerald-400 bg-emerald-400/15' },
-  follow_request: { Icon: UserPlus, tone: 'text-amber-300 bg-amber-400/15' },
-  story_reaction: { Icon: Sparkles, tone: 'text-[#E64BAA] bg-[#E64BAA]/20' },
-  story_reply: { Icon: MessageCircle, tone: 'text-[#B794FF] bg-[#8957FF]/20' },
-  group_invite: { Icon: Users, tone: 'text-indigo-300 bg-indigo-400/20' },
+  message: { Icon: MessageCircle, tone: 'text-[#2563EB] bg-[#EFF6FF]' },
+  like: { Icon: Heart, tone: 'text-rose-600 bg-rose-50' },
+  comment: { Icon: MessageCircle, tone: 'text-sky-600 bg-sky-50' },
+  follow: { Icon: UserPlus, tone: 'text-emerald-600 bg-emerald-50' },
+  follow_request: { Icon: UserPlus, tone: 'text-amber-600 bg-amber-50' },
+  story_reaction: { Icon: Sparkles, tone: 'text-[#2563EB] bg-[#EFF6FF]' },
+  story_reply: { Icon: MessageCircle, tone: 'text-[#2563EB] bg-[#EFF6FF]' },
+  group_invite: { Icon: Users, tone: 'text-indigo-600 bg-indigo-50' },
 };
 
 export default function Notifications({ onUnreadCountChange }) {
@@ -129,15 +129,15 @@ export default function Notifications({ onUnreadCountChange }) {
     <div className="max-w-3xl mx-auto space-y-6 pb-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-display font-bold text-white flex items-center gap-2.5">
+          <h1 className="text-2xl font-display font-bold text-[#0F172A] flex items-center gap-2.5">
             Notifications
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs cs-gradient-btn text-white">
+              <span className="px-2.5 py-0.5 rounded-full text-xs bg-[#2563EB] text-white">
                 {unreadCount} new
               </span>
             )}
           </h1>
-          <p className="text-xs text-[#A79DBB] mt-0.5">
+          <p className="text-xs text-[#64748B] mt-0.5">
             Real-time alerts for messages, likes, comments, follows, stories, and group invites
           </p>
         </div>
@@ -152,15 +152,15 @@ export default function Notifications({ onUnreadCountChange }) {
 
       {/* Pending Follow Requests */}
       {followRequests.length > 0 && (
-        <GlassCard className="p-5 space-y-3 cs-neon-border">
-          <h2 className="font-display font-semibold text-sm text-white">
+        <GlassCard className="p-5 space-y-3">
+          <h2 className="font-display font-semibold text-sm text-[#0F172A]">
             Follow Requests ({followRequests.length})
           </h2>
           <div className="space-y-2.5">
             {followRequests.map((req) => (
               <div
                 key={req.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/[0.04]"
+                className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0]"
               >
                 <Link
                   to={`/profile/${req.requester?.username}`}
@@ -172,10 +172,10 @@ export default function Notifications({ onUnreadCountChange }) {
                     size="sm"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">
+                    <p className="text-sm font-semibold text-[#0F172A] truncate">
                       {req.requester?.full_name || req.requester?.username}
                     </p>
-                    <p className="text-xs text-[#A79DBB] truncate">@{req.requester?.username}</p>
+                    <p className="text-xs text-[#64748B] truncate">@{req.requester?.username}</p>
                   </div>
                 </Link>
 
@@ -206,7 +206,7 @@ export default function Notifications({ onUnreadCountChange }) {
         {loading ? (
           <div className="space-y-3 p-2">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-14 rounded-2xl bg-white/5 animate-pulse" />
+              <div key={i} className="h-14 rounded-2xl bg-[#F1F5F9] animate-pulse" />
             ))}
           </div>
         ) : items.length === 0 ? (
@@ -235,8 +235,8 @@ export default function Notifications({ onUnreadCountChange }) {
                   }}
                   className={`flex items-center justify-between gap-3 p-3 rounded-2xl transition-colors cursor-pointer ${
                     item.is_read
-                      ? 'hover:bg-white/[0.04]'
-                      : 'bg-[#8957FF]/12 border border-[#8957FF]/30'
+                      ? 'hover:bg-[#F1F5F9] border border-transparent'
+                      : 'bg-[#EFF6FF] border border-[#BFDBFE]'
                   }`}
                 >
                   <Link to={targetHref} className="flex items-center gap-3 min-w-0 flex-1">
@@ -247,27 +247,27 @@ export default function Notifications({ onUnreadCountChange }) {
                         size="md"
                       />
                       <span
-                        className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center ring-2 ring-[#1B1233] ${meta.tone}`}
+                        className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center ring-2 ring-[#FFFFFF] border border-[#E2E8F0] ${meta.tone}`}
                       >
                         <TypeIcon className="w-3 h-3" />
                       </span>
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm text-white leading-snug">
+                      <p className="text-sm text-[#0F172A] leading-snug">
                         <span className="font-semibold">
                           {item.actor?.full_name || item.actor?.username || 'Someone'}
                         </span>{' '}
-                        <span className="text-[#D5CEE6]">{item.body || item.title}</span>
+                        <span className="text-[#475569]">{item.body || item.title}</span>
                       </p>
-                      <p className="text-[11px] text-[#A79DBB] mt-0.5">
+                      <p className="text-[11px] text-[#64748B] mt-0.5">
                         {formatRelativeTime(item.created_at)}
                       </p>
                     </div>
                   </Link>
 
                   {!item.is_read && (
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E64BAA] shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] shrink-0" />
                   )}
                 </div>
               );

@@ -5,7 +5,7 @@ export function Logo({ collapsed = false, size = 'md' }) {
   return (
     <div className="flex items-center gap-3 select-none">
       <div
-        className={`${iconSize} rounded-2xl cs-gradient-btn flex items-center justify-center shadow-glow shrink-0 relative overflow-hidden`}
+        className={`${iconSize} rounded-2xl bg-[#2563EB] flex items-center justify-center shrink-0`}
       >
         <svg viewBox="0 0 32 32" className="w-5 h-5 text-white" fill="none">
           <path
@@ -21,10 +21,10 @@ export function Logo({ collapsed = false, size = 'md' }) {
       </div>
       {!collapsed && (
         <div className="flex flex-col leading-none">
-          <span className="font-display font-bold text-lg tracking-tight text-white">
-            Chat<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8957FF] to-[#E64BAA]">Sphere</span>
+          <span className="font-display font-bold text-lg tracking-tight text-[#0F172A]">
+            Chat<span className="text-[#2563EB]">Sphere</span>
           </span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#A79DBB] mt-0.5">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#64748B] mt-0.5">
             Social Universe
           </span>
         </div>

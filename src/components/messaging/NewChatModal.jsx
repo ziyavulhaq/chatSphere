@@ -100,12 +100,12 @@ export function NewChatModal({ isOpen, onClose, onCreated }) {
       subtitle="Message someone directly or launch a new group space"
     >
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#130C26] border border-white/10">
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#F1F5F9] border border-[#E2E8F0]">
           <button
             type="button"
             onClick={() => setMode('direct')}
             className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              mode === 'direct' ? 'cs-gradient-btn text-white' : 'text-[#A79DBB] hover:text-white'
+              mode === 'direct' ? 'bg-[#2563EB] text-white' : 'text-[#64748B] hover:text-[#0F172A]'
             }`}
           >
             <MessageSquarePlus className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function NewChatModal({ isOpen, onClose, onCreated }) {
             type="button"
             onClick={() => setMode('group')}
             className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              mode === 'group' ? 'cs-gradient-btn text-white' : 'text-[#A79DBB] hover:text-white'
+              mode === 'group' ? 'bg-[#2563EB] text-white' : 'text-[#64748B] hover:text-[#0F172A]'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -149,9 +149,9 @@ export function NewChatModal({ isOpen, onClose, onCreated }) {
 
         <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
           {loading ? (
-            <p className="text-xs text-[#A79DBB] py-4 text-center">Searching users...</p>
+            <p className="text-xs text-[#64748B] py-4 text-center">Searching users...</p>
           ) : users.length === 0 ? (
-            <p className="text-xs text-[#A79DBB] py-6 text-center">
+            <p className="text-xs text-[#64748B] py-6 text-center">
               No users found. Register another account to test multi-user messaging.
             </p>
           ) : (
@@ -168,7 +168,7 @@ export function NewChatModal({ isOpen, onClose, onCreated }) {
                   className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-2xl border transition-colors text-left ${
                     isSelected
                       ? 'cs-active-chat'
-                      : 'bg-white/[0.03] hover:bg-white/[0.07] border-white/5'
+                      : 'bg-[#FAFAFA] hover:bg-[#F1F5F9] border-[#E2E8F0]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -180,18 +180,18 @@ export function NewChatModal({ isOpen, onClose, onCreated }) {
                       showStatus
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-white truncate">
+                      <p className="text-sm font-medium text-[#0F172A] truncate">
                         {u.full_name || u.username}
                       </p>
-                      <p className="text-xs text-[#A79DBB] truncate">@{u.username}</p>
+                      <p className="text-xs text-[#64748B] truncate">@{u.username}</p>
                     </div>
                   </div>
                   {mode === 'group' && (
                     <div
                       className={`w-5 h-5 rounded-full border flex items-center justify-center ${
                         isSelected
-                          ? 'bg-[#E64BAA] border-[#E64BAA] text-white'
-                          : 'border-white/25'
+                          ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                          : 'border-[#CBD5E1]'
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3" />}

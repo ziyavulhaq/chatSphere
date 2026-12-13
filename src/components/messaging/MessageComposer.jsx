@@ -15,7 +15,7 @@ import { useToast } from '../../context/ToastContext';
 
 const EMOJI_PALETTE = [
   '😀', '😂', '🥰', '😍', '🤩', '😎', '🥳', '🤔',
-  '🙌', '🔥', '✨', '💜', '💖', '🎉', '👍', '👏',
+  '🙌', '🔥', '✨', '💙', '💖', '🎉', '👍', '👏',
   '🙏', '💯', '🚀', '🎵', '📸', '🌙', '⚡', '🫶',
 ];
 
@@ -151,17 +151,17 @@ export function MessageComposer({
   };
 
   return (
-    <div className="shrink-0 border-t border-white/10 bg-[#1B1233]/90 backdrop-blur-md p-3 sm:p-4 space-y-2.5">
+    <div className="shrink-0 border-t border-[#E2E8F0] bg-[#FFFFFF] p-3 sm:p-4 space-y-2.5">
       {/* Reply / Edit Banner */}
       {(replyTo || editingMessage) && (
-        <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#271C47] border border-[#8957FF]/40 text-xs">
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-xs">
           <div className="min-w-0">
-            <p className="font-semibold text-[#D8C7FF]">
+            <p className="font-semibold text-[#2563EB]">
               {editingMessage
                 ? 'Editing message'
                 : `Replying to ${replyTo.sender?.full_name || replyTo.sender?.username || 'User'}`}
             </p>
-            <p className="text-[#A79DBB] truncate">
+            <p className="text-[#64748B] truncate">
               {editingMessage
                 ? editingMessage.content
                 : replyTo.content || `Attachment (${replyTo.message_type})`}
@@ -176,7 +176,7 @@ export function MessageComposer({
                 onCancelReply();
               }
             }}
-            className="p-1 text-[#A79DBB] hover:text-white"
+            className="p-1 text-[#64748B] hover:text-[#0F172A]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -185,23 +185,23 @@ export function MessageComposer({
 
       {/* Selected File Preview */}
       {selectedFile && (
-        <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#271C47] border border-white/10">
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0]">
           <div className="flex items-center gap-3 min-w-0">
             {previewUrl && selectedFile.type.startsWith('image/') ? (
               <img src={previewUrl} alt="Attachment" className="w-12 h-12 rounded-xl object-cover" />
             ) : previewUrl && selectedFile.type.startsWith('video/') ? (
               <video src={previewUrl} className="w-12 h-12 rounded-xl object-cover" />
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-[#8957FF]/25 flex items-center justify-center text-[#D8C7FF]">
+              <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] flex items-center justify-center text-[#2563EB]">
                 <FileText className="w-5 h-5" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="text-xs font-medium text-white truncate">{selectedFile.name}</p>
-              <p className="text-[11px] text-[#A79DBB]">Ready to send</p>
+              <p className="text-xs font-medium text-[#0F172A] truncate">{selectedFile.name}</p>
+              <p className="text-[11px] text-[#64748B]">Ready to send</p>
             </div>
           </div>
-          <button onClick={clearAttachment} className="p-1 text-[#A79DBB] hover:text-white">
+          <button onClick={clearAttachment} className="p-1 text-[#64748B] hover:text-[#0F172A]">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -218,24 +218,30 @@ export function MessageComposer({
               setShowAttachMenu(false);
             }}
             title="Add emoji"
-            className="p-2.5 rounded-2xl bg-[#261B47] hover:bg-[#31235A] text-[#A79DBB] hover:text-white border border-white/10 transition-colors"
+            className="p-2.5 rounded-2xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] transition-colors"
           >
             <Smile className="w-5 h-5" />
           </button>
 
           {showEmojis && (
-            <div className="absolute bottom-13 left-0 z-30 w-64 p-3 rounded-2xl cs-glass-strong cs-neon-border grid grid-cols-8 gap-1.5">
-              {EMOJI_PALETTE.map((emoji) => (
-                <button
-                  key={emoji}
-                  type="button"
-                  onClick={() => setText((prev) => prev + emoji)}
-                  className="text-lg hover:scale-125 transition-transform p-0.5"
-                >
-                  {emoji}
-                </button>
-              ))}
-            </div>
+            <>
+              <div
+                className="fixed inset-0 z-20"
+                onClick={() => setShowEmojis(false)}
+              />
+              <div className="absolute bottom-full mb-2.5 left-0 z-30 w-64 p-3 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-glass grid grid-cols-8 gap-1.5">
+                {EMOJI_PALETTE.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => setText((prev) => prev + emoji)}
+                    className="text-lg hover:scale-125 transition-transform p-0.5"
+                  >
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+            </>
           )}
         </div>
 
@@ -249,38 +255,44 @@ export function MessageComposer({
                 setShowEmojis(false);
               }}
               title="Attach media or document"
-              className="p-2.5 rounded-2xl bg-[#261B47] hover:bg-[#31235A] text-[#A79DBB] hover:text-white border border-white/10 transition-colors"
+              className="p-2.5 rounded-2xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] transition-colors"
             >
               <Paperclip className="w-5 h-5" />
             </button>
 
             {showAttachMenu && (
-              <div className="absolute bottom-13 left-0 z-30 w-44 p-1.5 rounded-2xl cs-glass-strong cs-neon-border space-y-1">
-                <button
-                  type="button"
-                  onClick={() => imageInputRef.current?.click()}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-white hover:bg-white/10 text-left"
-                >
-                  <ImageIcon className="w-4 h-4 text-[#E64BAA]" />
-                  Upload Image
-                </button>
-                <button
-                  type="button"
-                  onClick={() => videoInputRef.current?.click()}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-white hover:bg-white/10 text-left"
-                >
-                  <Video className="w-4 h-4 text-[#8957FF]" />
-                  Upload Video
-                </button>
-                <button
-                  type="button"
-                  onClick={() => docInputRef.current?.click()}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-white hover:bg-white/10 text-left"
-                >
-                  <FileText className="w-4 h-4 text-sky-400" />
-                  Share Document
-                </button>
-              </div>
+              <>
+                <div
+                  className="fixed inset-0 z-20"
+                  onClick={() => setShowAttachMenu(false)}
+                />
+                <div className="absolute bottom-full mb-2.5 left-0 z-30 w-44 p-1.5 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-glass space-y-1">
+                  <button
+                    type="button"
+                    onClick={() => imageInputRef.current?.click()}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#0F172A] hover:bg-[#F1F5F9] text-left"
+                  >
+                    <ImageIcon className="w-4 h-4 text-[#2563EB]" />
+                    Upload Image
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => videoInputRef.current?.click()}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#0F172A] hover:bg-[#F1F5F9] text-left"
+                  >
+                    <Video className="w-4 h-4 text-[#2563EB]" />
+                    Upload Video
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => docInputRef.current?.click()}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-[#0F172A] hover:bg-[#F1F5F9] text-left"
+                  >
+                    <FileText className="w-4 h-4 text-[#2563EB]" />
+                    Share Document
+                  </button>
+                </div>
+              </>
             )}
 
             <input
@@ -288,28 +300,37 @@ export function MessageComposer({
               type="file"
               accept="image/*"
               className="hidden"
-              onChange={(e) => handleFilePick(e.target.files?.[0], 'image')}
+              onChange={(e) => {
+                handleFilePick(e.target.files?.[0], 'image');
+                e.target.value = '';
+              }}
             />
             <input
               ref={videoInputRef}
               type="file"
               accept="video/*"
               className="hidden"
-              onChange={(e) => handleFilePick(e.target.files?.[0], 'video')}
+              onChange={(e) => {
+                handleFilePick(e.target.files?.[0], 'video');
+                e.target.value = '';
+              }}
             />
             <input
               ref={docInputRef}
               type="file"
               accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.zip"
               className="hidden"
-              onChange={(e) => handleFilePick(e.target.files?.[0], 'document')}
+              onChange={(e) => {
+                handleFilePick(e.target.files?.[0], 'document');
+                e.target.value = '';
+              }}
             />
           </div>
         )}
 
         {/* Text Input or Recording Status */}
         {recording ? (
-          <div className="flex-1 flex items-center justify-between px-4 py-2.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200">
+          <div className="flex-1 flex items-center justify-between px-4 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
               <span>Recording voice message... {recordSeconds}s</span>
@@ -317,7 +338,7 @@ export function MessageComposer({
             <button
               type="button"
               onClick={stopVoiceRecording}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-500 text-white font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-600 text-white font-semibold"
             >
               <Square className="w-3 h-3 fill-current" />
               Send Voice
@@ -333,7 +354,7 @@ export function MessageComposer({
             }}
             onKeyDown={handleKeyDown}
             placeholder="Write a message... (Enter to send, Shift+Enter for new line)"
-            className="flex-1 max-h-32 min-h-[42px] rounded-2xl bg-[#130C26]/95 border border-white/10 focus:border-[#8957FF]/70 px-4 py-2.5 text-sm text-white placeholder-[#7A6F93] outline-none resize-none transition-colors"
+            className="flex-1 max-h-32 min-h-[42px] rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 px-4 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] outline-none resize-none transition-colors"
           />
         )}
 
@@ -343,7 +364,7 @@ export function MessageComposer({
             type="button"
             onClick={startVoiceRecording}
             title="Record voice message"
-            className="p-2.5 rounded-2xl bg-[#261B47] hover:bg-[#31235A] text-[#A79DBB] hover:text-white border border-white/10 transition-colors"
+            className="p-2.5 rounded-2xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] border border-[#E2E8F0] transition-colors"
           >
             <Mic className="w-5 h-5" />
           </button>
@@ -354,7 +375,7 @@ export function MessageComposer({
               disabled={sending || (!text.trim() && !selectedFile)}
               onClick={handleSubmit}
               title="Send message"
-              className="p-2.5 rounded-2xl cs-gradient-btn text-white disabled:opacity-40"
+              className="p-2.5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-40 transition-colors"
             >
               <Send className="w-5 h-5" />
             </button>

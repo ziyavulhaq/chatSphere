@@ -36,19 +36,19 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen cs-ambient-bg flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-[32px] cs-glass-strong cs-neon-border p-8 space-y-6">
+    <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-[28px] bg-[#FFFFFF] border border-[#E2E8F0] p-8 space-y-6">
         <Logo />
         <div>
-          <h1 className="text-2xl font-display font-bold text-white">Reset your password</h1>
-          <p className="text-sm text-[#A79DBB] mt-1">
+          <h1 className="text-2xl font-display font-bold text-[#0F172A]">Reset your password</h1>
+          <p className="text-sm text-[#64748B] mt-1">
             We&apos;ll send a secure password recovery link to your email address.
           </p>
         </div>
 
         {sent ? (
-          <div className="rounded-2xl bg-emerald-500/15 border border-emerald-400/30 p-4 text-sm text-emerald-100">
-            Recovery instructions sent to <span className="font-semibold text-white">{email}</span>.
+          <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">
+            Recovery instructions sent to <span className="font-semibold text-[#0F172A]">{email}</span>.
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -61,7 +61,7 @@ export default function ForgotPassword() {
               onChange={(e) => setEmail(e.target.value)}
             />
             {error && (
-              <div className="rounded-2xl bg-rose-500/15 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200">
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700">
                 {error}
               </div>
             )}
@@ -80,7 +80,7 @@ export default function ForgotPassword() {
 
         <Link
           to="/login"
-          className="inline-flex items-center gap-2 text-xs text-[#A79DBB] hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs text-[#64748B] hover:text-[#0F172A] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Sign In

@@ -65,7 +65,7 @@ function ReelCard({ reel, muted, onToggleMute, onLike, onComment, onShare, onBoo
   };
 
   return (
-    <div className="relative snap-center w-full max-w-[420px] h-[74vh] min-h-[500px] max-h-[760px] mx-auto rounded-[28px] overflow-hidden cs-glass-strong cs-neon-border bg-black">
+    <div className="relative snap-center w-full max-w-[420px] h-[74vh] min-h-[500px] max-h-[760px] mx-auto rounded-[28px] overflow-hidden border border-[#E2E8F0] bg-slate-950">
       <video
         ref={videoRef}
         src={reel.video_url}
@@ -78,20 +78,20 @@ function ReelCard({ reel, muted, onToggleMute, onLike, onComment, onShare, onBoo
       />
 
       {!playing && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
-          <div className="w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white text-xs font-semibold">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25">
+          <div className="w-14 h-14 rounded-full bg-white/90 border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] text-xs font-semibold">
             Play
           </div>
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
       {/* Mute button */}
       <button
         onClick={onToggleMute}
         aria-label={muted ? 'Unmute video' : 'Mute video'}
-        className="absolute top-4 right-4 p-2.5 rounded-full bg-black/50 backdrop-blur-md text-white hover:bg-black/75"
+        className="absolute top-4 right-4 p-2.5 rounded-full bg-white/90 border border-[#E2E8F0] text-[#0F172A] hover:bg-white"
       >
         {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
       </button>
@@ -100,8 +100,10 @@ function ReelCard({ reel, muted, onToggleMute, onLike, onComment, onShare, onBoo
       <div className="absolute right-3 bottom-6 flex flex-col items-center gap-4">
         <button onClick={() => onLike(reel)} className="flex flex-col items-center gap-1">
           <div
-            className={`p-3 rounded-full backdrop-blur-md ${
-              reel.isLiked ? 'bg-[#E64BAA] text-white' : 'bg-black/50 text-white hover:bg-black/75'
+            className={`p-3 rounded-full border ${
+              reel.isLiked
+                ? 'bg-rose-600 border-rose-600 text-white'
+                : 'bg-white/90 border-[#E2E8F0] text-[#0F172A] hover:bg-white'
             }`}
           >
             <Heart className={`w-5 h-5 ${reel.isLiked ? 'fill-current' : ''}`} />
@@ -110,14 +112,14 @@ function ReelCard({ reel, muted, onToggleMute, onLike, onComment, onShare, onBoo
         </button>
 
         <button onClick={() => onComment(reel)} className="flex flex-col items-center gap-1">
-          <div className="p-3 rounded-full bg-black/50 backdrop-blur-md text-white hover:bg-black/75">
+          <div className="p-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#0F172A] hover:bg-white">
             <MessageCircle className="w-5 h-5" />
           </div>
           <span className="text-[11px] font-semibold text-white">{reel.comments_count || 0}</span>
         </button>
 
         <button onClick={() => onShare(reel)} className="flex flex-col items-center gap-1">
-          <div className="p-3 rounded-full bg-black/50 backdrop-blur-md text-white hover:bg-black/75">
+          <div className="p-3 rounded-full bg-white/90 border border-[#E2E8F0] text-[#0F172A] hover:bg-white">
             <Share2 className="w-5 h-5" />
           </div>
           <span className="text-[11px] font-semibold text-white">{reel.shares_count || 0}</span>
@@ -125,10 +127,10 @@ function ReelCard({ reel, muted, onToggleMute, onLike, onComment, onShare, onBoo
 
         <button onClick={() => onBookmark(reel)} className="flex flex-col items-center gap-1">
           <div
-            className={`p-3 rounded-full backdrop-blur-md ${
+            className={`p-3 rounded-full border ${
               reel.isBookmarked
-                ? 'bg-[#8957FF] text-white'
-                : 'bg-black/50 text-white hover:bg-black/75'
+                ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                : 'bg-white/90 border-[#E2E8F0] text-[#0F172A] hover:bg-white'
             }`}
           >
             <Bookmark className={`w-5 h-5 ${reel.isBookmarked ? 'fill-current' : ''}`} />
@@ -156,8 +158,8 @@ function ReelCard({ reel, muted, onToggleMute, onLike, onComment, onShare, onBoo
           <p className="text-xs text-white/90 line-clamp-3 leading-relaxed">{reel.caption}</p>
         )}
 
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 text-[11px] text-white/85">
-          <Music2 className="w-3 h-3 text-[#E64BAA]" />
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 text-[11px] text-white">
+          <Music2 className="w-3 h-3 text-[#60A5FA]" />
           <span className="truncate max-w-[180px]">{reel.audio_title || 'Original Audio'}</span>
         </div>
       </div>
@@ -261,8 +263,8 @@ export default function Reels() {
     <div className="max-w-4xl mx-auto space-y-5 pb-10">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-display font-bold text-white">Reels</h1>
-          <p className="text-xs text-[#A79DBB]">Vertical short videos with automatic playback</p>
+          <h1 className="text-2xl font-display font-bold text-[#0F172A]">Reels</h1>
+          <p className="text-xs text-[#64748B]">Vertical short videos with automatic playback</p>
         </div>
         <Button onClick={() => setShowUpload(true)}>
           <Plus className="w-4 h-4" />
@@ -271,9 +273,9 @@ export default function Reels() {
       </div>
 
       {loading ? (
-        <div className="w-full max-w-[420px] h-[540px] mx-auto rounded-[28px] bg-white/5 animate-pulse" />
+        <div className="w-full max-w-[420px] h-[540px] mx-auto rounded-[28px] bg-[#E2E8F0]/60 animate-pulse" />
       ) : reels.length === 0 ? (
-        <div className="rounded-3xl cs-glass">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0]">
           <EmptyState
             icon={Film}
             title="No reels uploaded yet"
@@ -353,10 +355,10 @@ export default function Reels() {
       >
         <form onSubmit={handleUploadSubmit} className="space-y-4">
           {!videoPreview ? (
-            <label className="flex flex-col items-center justify-center h-56 rounded-3xl border-2 border-dashed border-white/15 hover:border-[#8957FF]/60 bg-[#130C26]/70 cursor-pointer">
-              <Video className="w-10 h-10 text-[#8957FF] mb-2" />
-              <p className="text-sm font-medium text-white">Select short video</p>
-              <p className="text-xs text-[#A79DBB] mt-1">Vertical 9:16 videos look best</p>
+            <label className="flex flex-col items-center justify-center h-56 rounded-3xl border-2 border-dashed border-[#E2E8F0] hover:border-[#2563EB] bg-[#FAFAFA] cursor-pointer">
+              <Video className="w-10 h-10 text-[#2563EB] mb-2" />
+              <p className="text-sm font-medium text-[#0F172A]">Select short video</p>
+              <p className="text-xs text-[#64748B] mt-1">Vertical 9:16 videos look best</p>
               <input
                 type="file"
                 accept="video/mp4,video/webm,video/quicktime"
@@ -365,7 +367,7 @@ export default function Reels() {
               />
             </label>
           ) : (
-            <div className="relative rounded-2xl overflow-hidden bg-black max-h-64 flex justify-center">
+            <div className="relative rounded-2xl overflow-hidden bg-slate-950 max-h-64 flex justify-center border border-[#E2E8F0]">
               <video src={videoPreview} controls className="max-h-64" />
             </div>
           )}

@@ -7,7 +7,7 @@ export function StoriesCarousel({ storyGroups = [], onAddStory, onSelectGroup })
   const { profile } = useAuth();
 
   return (
-    <div className="rounded-3xl cs-glass p-4">
+    <div className="rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] p-4">
       <div className="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1">
         {/* Prominent Add Story Button */}
         <button
@@ -15,19 +15,19 @@ export function StoriesCarousel({ storyGroups = [], onAddStory, onSelectGroup })
           onClick={onAddStory}
           className="flex flex-col items-center gap-2 shrink-0 group"
         >
-          <div className="relative w-16 h-16 rounded-full p-[2px] border-2 border-dashed border-[#8957FF]/70 group-hover:border-[#E64BAA] transition-colors flex items-center justify-center bg-[#21183D]">
+          <div className="relative w-16 h-16 rounded-full p-[2px] border-2 border-dashed border-[#2563EB]/60 group-hover:border-[#2563EB] transition-colors flex items-center justify-center bg-[#F1F5F9]">
             {profile?.avatar_url ? (
               <img
                 src={profile.avatar_url}
                 alt="Your story"
-                className="w-full h-full rounded-full object-cover opacity-75 group-hover:opacity-95 transition-opacity"
+                className="w-full h-full rounded-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
               />
             ) : null}
-            <div className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full cs-gradient-btn flex items-center justify-center text-white ring-2 ring-[#1B1233]">
+            <div className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-[#2563EB] flex items-center justify-center text-white ring-2 ring-[#FFFFFF]">
               <Plus className="w-3.5 h-3.5" />
             </div>
           </div>
-          <span className="text-xs font-medium text-white max-w-[70px] truncate">Add Story</span>
+          <span className="text-xs font-medium text-[#0F172A] max-w-[70px] truncate">Add Story</span>
         </button>
 
         {/* Followed & Active Story Groups */}
@@ -46,7 +46,7 @@ export function StoriesCarousel({ storyGroups = [], onAddStory, onSelectGroup })
               storyViewed={!group.hasUnviewed && !group.isOwn}
               className="group-hover:scale-105 transition-transform"
             />
-            <span className="text-xs text-[#A79DBB] group-hover:text-white max-w-[72px] truncate">
+            <span className="text-xs text-[#64748B] group-hover:text-[#0F172A] max-w-[72px] truncate">
               {group.isOwn ? 'Your Story' : group.author?.username || 'User'}
             </span>
           </button>

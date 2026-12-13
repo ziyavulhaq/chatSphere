@@ -16,10 +16,6 @@ export default function Signup() {
   const { showToast } = useToast();
   const navigate = useNavigate();
 
-  if (isAuthenticated) {
-    return <Navigate to="/" replace />;
-  }
-
   const [form, setForm] = useState({
     fullName: '',
     username: '',
@@ -33,6 +29,10 @@ export default function Signup() {
   const [error, setError] = useState('');
   const [verificationSent, setVerificationSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleAvatarChange = (e) => {
     const file = e.target.files?.[0];
@@ -105,22 +105,22 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen cs-ambient-bg flex items-center justify-center p-4 py-8">
+    <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4 py-8">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-xl rounded-[32px] cs-glass-strong cs-neon-border p-7 sm:p-9 space-y-6"
+        className="w-full max-w-xl rounded-[28px] bg-[#FFFFFF] border border-[#E2E8F0] p-7 sm:p-9 space-y-6"
       >
         <div className="flex items-center justify-between">
           <Logo />
-          <Link to="/login" className="text-xs font-medium text-[#B794FF] hover:text-white">
+          <Link to="/login" className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8]">
             Already have an account?
           </Link>
         </div>
 
         <div>
-          <h1 className="text-2xl font-display font-bold text-white">Create your ChatSphere ID</h1>
-          <p className="text-sm text-[#A79DBB] mt-1">
+          <h1 className="text-2xl font-display font-bold text-[#0F172A]">Create your ChatSphere ID</h1>
+          <p className="text-sm text-[#64748B] mt-1">
             Claim your unique username and join real-time messaging &amp; social discovery.
           </p>
         </div>
@@ -128,10 +128,10 @@ export default function Signup() {
         <SupabaseConfigBanner />
 
         {verificationSent ? (
-          <div className="rounded-3xl bg-emerald-500/10 border border-emerald-400/30 p-6 text-center space-y-3">
-            <h3 className="text-lg font-display font-semibold text-white">Verify your email</h3>
-            <p className="text-sm text-[#A79DBB]">
-              We sent a verification link to <span className="text-white font-medium">{form.email}</span>.
+          <div className="rounded-3xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
+            <h3 className="text-lg font-display font-semibold text-[#0F172A]">Verify your email</h3>
+            <p className="text-sm text-[#64748B]">
+              We sent a verification link to <span className="text-[#0F172A] font-medium">{form.email}</span>.
               Confirm your email to sign in and complete your profile.
             </p>
             <Button onClick={() => navigate('/login')} className="mt-2">
@@ -142,18 +142,18 @@ export default function Signup() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex items-center gap-4">
               <label className="relative cursor-pointer group">
-                <div className="w-16 h-16 rounded-full overflow-hidden bg-[#261B47] border border-white/15 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center">
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Preview" className="w-full h-full object-cover" />
                   ) : (
-                    <Camera className="w-6 h-6 text-[#A79DBB] group-hover:text-white transition-colors" />
+                    <Camera className="w-6 h-6 text-[#64748B] group-hover:text-[#0F172A] transition-colors" />
                   )}
                 </div>
                 <input type="file" accept="image/*" onChange={handleAvatarChange} className="hidden" />
               </label>
               <div>
-                <p className="text-sm font-medium text-white">Profile Picture</p>
-                <p className="text-xs text-[#A79DBB]">Optional JPG, PNG or WebP up to 8 MB</p>
+                <p className="text-sm font-medium text-[#0F172A]">Profile Picture</p>
+                <p className="text-xs text-[#64748B]">Optional JPG, PNG or WebP up to 8 MB</p>
               </div>
             </div>
 
@@ -196,7 +196,7 @@ export default function Signup() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="text-[#A79DBB] hover:text-white"
+                  className="text-[#64748B] hover:text-[#0F172A]"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -212,7 +212,7 @@ export default function Signup() {
             />
 
             {error && (
-              <div className="rounded-2xl bg-rose-500/15 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200">
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700">
                 {error}
               </div>
             )}

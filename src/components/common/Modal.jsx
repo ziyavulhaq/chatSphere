@@ -21,33 +21,33 @@ export function Modal({ isOpen, onClose, title, subtitle, maxWidth = 'max-w-lg',
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#080412]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-[2px]"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18 }}
-            className={`relative z-10 w-full ${maxWidth} rounded-3xl cs-glass-strong cs-neon-border overflow-hidden`}
+            className={`relative z-10 w-full ${maxWidth} rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden`}
           >
             {(title || onClose) && (
-              <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-white/10">
+              <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#E2E8F0]">
                 <div>
-                  {title && <h3 className="text-lg font-display font-semibold text-white">{title}</h3>}
-                  {subtitle && <p className="text-xs text-[#A79DBB] mt-0.5">{subtitle}</p>}
+                  {title && <h3 className="text-lg font-display font-semibold text-[#0F172A]">{title}</h3>}
+                  {subtitle && <p className="text-xs text-[#64748B] mt-0.5">{subtitle}</p>}
                 </div>
                 {onClose && (
                   <button
                     onClick={onClose}
                     aria-label="Close modal"
-                    className="p-1.5 rounded-xl text-[#A79DBB] hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-1.5 rounded-xl text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 )}
               </div>
             )}
-            <div className="p-6 max-h-[82vh] overflow-y-auto">{children}</div>
+            <div className="p-6 max-h-[82vh] overflow-y-auto text-[#0F172A]">{children}</div>
           </motion.div>
         </div>
       )}

@@ -83,30 +83,27 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen cs-ambient-bg flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
       <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-6 items-center">
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
-          className="hidden lg:flex flex-col justify-between rounded-[32px] cs-glass-strong cs-neon-border p-10 min-h-[540px]"
+          className="hidden lg:flex flex-col justify-between rounded-[28px] bg-[#FFFFFF] border border-[#E2E8F0] p-10 min-h-[540px]"
         >
           <Logo size="lg" />
           <div className="space-y-4 my-auto">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#8957FF]/20 border border-[#8957FF]/40 text-xs font-medium text-[#D6C6FF]">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-medium text-[#2563EB]">
               Real-time Messaging • Social Feed • Stories &amp; Reels
             </span>
-            <h1 className="text-4xl font-display font-bold leading-tight text-white">
+            <h1 className="text-4xl font-display font-bold leading-tight text-[#0F172A]">
               Connect in real time across your{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8957FF] to-[#E64BAA]">
-                social universe
-              </span>
-              .
+              <span className="text-[#2563EB]">social universe</span>.
             </h1>
-            <p className="text-sm text-[#A79DBB] leading-relaxed">
-              Instant conversations, group channels, 24-hour stories, vertical reels, and creator discovery — unified in one deep-violet workspace.
+            <p className="text-sm text-[#64748B] leading-relaxed">
+              Instant conversations, group channels, 24-hour stories, vertical reels, and creator discovery — unified in one clean, focused workspace.
             </p>
           </div>
-          <div className="flex items-center gap-6 text-xs text-[#A79DBB]">
+          <div className="flex items-center gap-6 text-xs text-[#64748B]">
             <span>Realtime PostgreSQL Sync</span>
             <span>•</span>
             <span>Row-Level Security</span>
@@ -118,15 +115,15 @@ export default function Login() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-[32px] cs-glass-strong cs-neon-border p-7 sm:p-9 space-y-6"
+          className="rounded-[28px] bg-[#FFFFFF] border border-[#E2E8F0] p-7 sm:p-9 space-y-6"
         >
           <div className="lg:hidden">
             <Logo />
           </div>
 
           <div>
-            <h2 className="text-2xl font-display font-bold text-white">Sign in to ChatSphere</h2>
-            <p className="text-sm text-[#A79DBB] mt-1">
+            <h2 className="text-2xl font-display font-bold text-[#0F172A]">Sign in to ChatSphere</h2>
+            <p className="text-sm text-[#64748B] mt-1">
               Enter your email and password to continue.
             </p>
           </div>
@@ -156,7 +153,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="text-[#A79DBB] hover:text-white"
+                  className="text-[#64748B] hover:text-[#0F172A]"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -167,21 +164,21 @@ export default function Login() {
             <div className="flex justify-end">
               <Link
                 to="/forgot-password"
-                className="text-xs font-medium text-[#B794FF] hover:text-[#E64BAA] transition-colors"
+                className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
               >
                 Forgot password?
               </Link>
             </div>
 
             {error && (
-              <div className="rounded-2xl bg-rose-500/15 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200 space-y-2">
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700 space-y-2">
                 <p>{error}</p>
                 {needsConfirmation && (
                   <button
                     type="button"
                     disabled={resending}
                     onClick={handleResend}
-                    className="underline font-semibold text-white hover:text-[#E64BAA]"
+                    className="underline font-semibold text-[#0F172A] hover:text-[#2563EB]"
                   >
                     {resending ? 'Sending...' : 'Resend verification email'}
                   </button>
@@ -201,9 +198,9 @@ export default function Login() {
             </Button>
           </form>
 
-          <p className="text-center text-xs text-[#A79DBB]">
+          <p className="text-center text-xs text-[#64748B]">
             New to ChatSphere?{' '}
-            <Link to="/signup" className="font-semibold text-white hover:text-[#E64BAA] transition-colors">
+            <Link to="/signup" className="font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors">
               Create an account
             </Link>
           </p>

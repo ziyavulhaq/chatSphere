@@ -99,17 +99,17 @@ export function CreatePostModal({ isOpen, onClose, onCreated }) {
         />
 
         <div className="space-y-2">
-          <label className="block text-xs font-medium text-[#A79DBB]">
+          <label className="block text-xs font-medium text-[#0F172A]">
             Photos ({files.length}/6)
           </label>
           <div className="grid grid-cols-3 gap-2.5">
             {previews.map((url, idx) => (
-              <div key={url} className="relative aspect-square rounded-2xl overflow-hidden border border-white/10">
+              <div key={url} className="relative aspect-square rounded-2xl overflow-hidden border border-[#E2E8F0]">
                 <img src={url} alt="Upload" className="w-full h-full object-cover" />
                 <button
                   type="button"
                   onClick={() => removeAt(idx)}
-                  className="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/70 text-white"
+                  className="absolute top-1.5 right-1.5 p-1 rounded-full bg-[#0F172A]/75 text-white"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -117,9 +117,9 @@ export function CreatePostModal({ isOpen, onClose, onCreated }) {
             ))}
 
             {files.length < 6 && (
-              <label className="aspect-square rounded-2xl border-2 border-dashed border-white/15 hover:border-[#8957FF]/60 bg-[#130C26]/70 flex flex-col items-center justify-center cursor-pointer transition-colors">
-                <ImagePlus className="w-6 h-6 text-[#8957FF]" />
-                <span className="text-[11px] text-[#A79DBB] mt-1">Add Photos</span>
+              <label className="aspect-square rounded-2xl border-2 border-dashed border-[#E2E8F0] hover:border-[#2563EB] bg-[#FAFAFA] flex flex-col items-center justify-center cursor-pointer transition-colors">
+                <ImagePlus className="w-6 h-6 text-[#2563EB]" />
+                <span className="text-[11px] text-[#64748B] mt-1">Add Photos</span>
                 <input
                   type="file"
                   multiple

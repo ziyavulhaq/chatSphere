@@ -2,6 +2,65 @@ import { requireSupabase, STORAGE_BUCKETS } from './supabaseClient';
 import { uploadMediaFile } from './storageService';
 import { detectAttachmentType } from '../utils/validators';
 
+async function hydrateReplyMessages(client, rows = []) {
+  if (!rows.length) return rows;
+
+  const byId = new Map();
+  for (const row of rows) {
+    byId.set(row.id, row);
+  }
+
+  const missingIds = [
+    ...new Set(
+      rows
+        .map((r) => r.reply_to_id)
+        .filter((rid) => Boolean(rid) && !byId.has(rid))
+    ),
+  ];
+
+  if (missingIds.length > 0) {
+    const { data: parentMsgs } = await client
+      .from('messages')
+      .select(
+        `
+        id,
+        sender_id,
+        content,
+        message_type,
+        is_deleted,
+        sender:profiles!messages_sender_id_fkey (
+          id,
+          username,
+          full_name
+        )
+      `
+      )
+      .in('id', missingIds);
+
+    for (const parent of parentMsgs || []) {
+      byId.set(parent.id, parent);
+    }
+  }
+
+  return rows.map((row) => {
+    if (!row.reply_to_id) return { ...row, reply_to: null };
+    const parent = byId.get(row.reply_to_id);
+    return {
+      ...row,
+      reply_to: parent
+        ? {
+            id: parent.id,
+            sender_id: parent.sender_id,
+            content: parent.content,
+            message_type: parent.message_type,
+            is_deleted: parent.is_deleted,
+            sender: parent.sender || null,
+          }
+        : null,
+    };
+  });
+}
+
 export async function fetchUserConversations(userId) {
   const client = requireSupabase();
 
@@ -34,39 +93,62 @@ export async function fetchUserConversations(userId) {
 
   const convIds = memberships.map((m) => m.conversation_id);
 
-  // Fetch all members for these conversations so we know peer profiles for 1-to-1 chats & group rosters
-  const { data: allMembers, error: allMemErr } = await client
-    .from('conversation_members')
-    .select(
-      `
-      conversation_id,
-      user_id,
-      role,
-      last_read_at,
-      profile:profiles (
-        id,
-        username,
-        full_name,
-        avatar_url,
-        is_online,
-        last_seen,
-        show_online_status,
-        show_read_receipts
-      )
-    `
-    )
-    .in('conversation_id', convIds);
+  // Fetch all members for these conversations + exact unread counts per conversation
+  const [{ data: allMembers, error: allMemErr }, unreadResults, latestMsgResults] =
+    await Promise.all([
+      client
+        .from('conversation_members')
+        .select(
+          `
+          conversation_id,
+          user_id,
+          role,
+          last_read_at,
+          profile:profiles (
+            id,
+            username,
+            full_name,
+            avatar_url,
+            is_online,
+            last_seen,
+            show_online_status,
+            show_read_receipts
+          )
+        `
+        )
+        .in('conversation_id', convIds),
+      Promise.all(
+        memberships.map(async (m) => {
+          let q = client
+            .from('messages')
+            .select('id', { count: 'exact', head: true })
+            .eq('conversation_id', m.conversation_id)
+            .neq('sender_id', userId)
+            .eq('is_deleted', false);
+          if (m.last_read_at) {
+            q = q.gt('created_at', m.last_read_at);
+          }
+          const { count } = await q;
+          return [m.conversation_id, count || 0];
+        })
+      ),
+      Promise.all(
+        convIds.map(async (cid) => {
+          const { data } = await client
+            .from('messages')
+            .select('sender_id')
+            .eq('conversation_id', cid)
+            .order('created_at', { ascending: false })
+            .limit(1);
+          return [cid, data?.[0]?.sender_id || null];
+        })
+      ),
+    ]);
 
   if (allMemErr) throw allMemErr;
 
-  // Fetch recent messages to compute unread counts and last message status
-  const { data: recentMsgs } = await client
-    .from('messages')
-    .select('id, conversation_id, sender_id, created_at, is_deleted')
-    .in('conversation_id', convIds)
-    .order('created_at', { ascending: false })
-    .limit(400);
-
+  const unreadByConv = new Map(unreadResults);
+  const lastSenderByConv = new Map(latestMsgResults);
   const membersByConv = new Map();
   for (const row of allMembers || []) {
     if (!membersByConv.has(row.conversation_id)) {
@@ -83,17 +165,6 @@ export async function fetchUserConversations(userId) {
       const otherMembers = members.filter((mem) => mem.user_id !== userId);
       const peer = conv.type === 'direct' ? otherMembers[0]?.profile || null : null;
 
-      const convMsgs = (recentMsgs || []).filter((msg) => msg.conversation_id === conv.id);
-      const lastReadTime = m.last_read_at ? new Date(m.last_read_at).getTime() : 0;
-      const unreadCount = convMsgs.filter(
-        (msg) =>
-          msg.sender_id !== userId &&
-          !msg.is_deleted &&
-          new Date(msg.created_at).getTime() > lastReadTime
-      ).length;
-
-      const lastMsg = convMsgs[0] || null;
-
       return {
         ...conv,
         myRole: m.role,
@@ -102,8 +173,8 @@ export async function fetchUserConversations(userId) {
         lastReadAt: m.last_read_at,
         members,
         peer,
-        unreadCount,
-        lastMessageSenderId: lastMsg?.sender_id || null,
+        unreadCount: unreadByConv.get(conv.id) || 0,
+        lastMessageSenderId: lastSenderByConv.get(conv.id) || null,
         displayTitle:
           conv.type === 'direct'
             ? peer?.full_name || peer?.username || 'Direct Message'
@@ -118,6 +189,39 @@ export async function fetchUserConversations(userId) {
   });
 
   return enriched;
+}
+
+export async function fetchConversationUnreadSnapshot(conversationId, userId) {
+  const client = requireSupabase();
+  const { data: membership, error: memErr } = await client
+    .from('conversation_members')
+    .select('last_read_at, conversation:conversations(id, type, name)')
+    .eq('conversation_id', conversationId)
+    .eq('user_id', userId)
+    .maybeSingle();
+
+  if (memErr) throw memErr;
+  if (!membership) return null;
+
+  let q = client
+    .from('messages')
+    .select('id', { count: 'exact', head: true })
+    .eq('conversation_id', conversationId)
+    .neq('sender_id', userId)
+    .eq('is_deleted', false);
+
+  if (membership.last_read_at) {
+    q = q.gt('created_at', membership.last_read_at);
+  }
+
+  const { count } = await q;
+  return {
+    conversationId,
+    type: membership.conversation?.type || 'direct',
+    groupName: membership.conversation?.name || '',
+    lastReadAt: membership.last_read_at,
+    unreadCount: count || 0,
+  };
 }
 
 export async function createDirectChat(otherUserId) {
@@ -153,17 +257,6 @@ export async function fetchConversationMessages(conversationId, { limit = 40, be
         full_name,
         avatar_url
       ),
-      reply_to:messages!messages_reply_to_id_fkey (
-        id,
-        content,
-        message_type,
-        is_deleted,
-        sender:profiles!messages_sender_id_fkey (
-          id,
-          username,
-          full_name
-        )
-      ),
       reactions:message_reactions (
         id,
         user_id,
@@ -189,9 +282,10 @@ export async function fetchConversationMessages(conversationId, { limit = 40, be
   const { data, error } = await query;
   if (error) throw error;
 
-  const list = (data || []).reverse();
+  const chronological = (data || []).reverse();
+  const hydrated = await hydrateReplyMessages(client, chronological);
   return {
-    messages: list,
+    messages: hydrated,
     hasMore: (data || []).length === limit,
   };
 }
@@ -256,17 +350,6 @@ export async function sendChatMessage({
         full_name,
         avatar_url
       ),
-      reply_to:messages!messages_reply_to_id_fkey (
-        id,
-        content,
-        message_type,
-        is_deleted,
-        sender:profiles!messages_sender_id_fkey (
-          id,
-          username,
-          full_name
-        )
-      ),
       reactions:message_reactions (id, user_id, emoji),
       receipts:message_receipts (id, user_id, status, delivered_at, read_at)
     `
@@ -274,6 +357,8 @@ export async function sendChatMessage({
     .single();
 
   if (error) throw error;
+
+  const [hydrated] = await hydrateReplyMessages(client, [msg]);
 
   // Record sent receipt for sender and notify recipients
   await client.from('message_receipts').upsert(
@@ -306,7 +391,7 @@ export async function sendChatMessage({
     }
   }
 
-  return msg;
+  return hydrated;
 }
 
 export async function editChatMessage(messageId, senderId, nextContent) {
@@ -359,6 +444,42 @@ export async function toggleMessageReaction(messageId, userId, emoji, alreadyRea
       .insert({ message_id: messageId, user_id: userId, emoji });
     if (error) throw error;
   }
+}
+
+export async function fetchUnreadMessagesForCatchUp(conversationId, lastReadAt) {
+  const client = requireSupabase();
+  let query = client
+    .from('messages')
+    .select(
+      `
+      id,
+      sender_id,
+      reply_to_id,
+      content,
+      message_type,
+      attachment_url,
+      attachment_name,
+      is_deleted,
+      created_at,
+      sender:profiles!messages_sender_id_fkey (
+        id,
+        username,
+        full_name
+      )
+    `
+    )
+    .eq('conversation_id', conversationId)
+    .eq('is_deleted', false)
+    .order('created_at', { ascending: true })
+    .limit(500);
+
+  if (lastReadAt) {
+    query = query.gt('created_at', lastReadAt);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return hydrateReplyMessages(client, data || []);
 }
 
 export async function markConversationMessagesRead(conversationId, userId, incomingMessageIds = []) {

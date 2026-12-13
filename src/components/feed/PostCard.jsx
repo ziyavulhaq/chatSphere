@@ -50,7 +50,7 @@ export function PostCard({
   };
 
   return (
-    <article className="rounded-3xl cs-glass overflow-hidden transition-colors hover:border-white/15">
+    <article className="rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden transition-colors hover:border-[#CBD5E1]">
       {/* Author Header */}
       <div className="flex items-center justify-between px-5 py-4">
         <Link
@@ -63,10 +63,10 @@ export function PostCard({
             size="md"
           />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white group-hover:text-[#D8C7FF] truncate">
+            <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB] truncate">
               {post.author?.full_name || post.author?.username}
             </p>
-            <div className="flex items-center gap-1.5 text-xs text-[#A79DBB]">
+            <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
               <span>@{post.author?.username}</span>
               <span>•</span>
               <span>{formatRelativeTime(post.created_at)}</span>
@@ -87,14 +87,14 @@ export function PostCard({
           <div className="relative">
             <button
               onClick={() => setMenuOpen((p) => !p)}
-              className="p-2 rounded-xl text-[#A79DBB] hover:text-white hover:bg-white/10"
+              className="p-2 rounded-xl text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
             >
               <MoreHorizontal className="w-4 h-4" />
             </button>
             {menuOpen && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setMenuOpen(false)} />
-                <div className="absolute right-0 top-10 z-20 w-40 rounded-2xl cs-glass-strong cs-neon-border p-1.5 space-y-1">
+                <div className="absolute right-0 top-10 z-20 w-40 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-glass p-1.5 space-y-1">
                   <button
                     onClick={() => {
                       setEditCaption(post.caption || '');
@@ -102,9 +102,9 @@ export function PostCard({
                       setEditing(true);
                       setMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-white hover:bg-white/10"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-[#0F172A] hover:bg-[#F1F5F9]"
                   >
-                    <Pencil className="w-3.5 h-3.5 text-[#B794FF]" />
+                    <Pencil className="w-3.5 h-3.5 text-[#2563EB]" />
                     Edit post
                   </button>
                   <button
@@ -112,7 +112,7 @@ export function PostCard({
                       onDelete(post.id);
                       setMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-rose-300 hover:bg-rose-500/15"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-rose-600 hover:bg-rose-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Delete post
@@ -126,7 +126,7 @@ export function PostCard({
 
       {/* Media Carousel */}
       {media.length > 0 && (
-        <div className="relative bg-black/40 max-h-[520px] flex items-center justify-center overflow-hidden">
+        <div className="relative bg-[#F1F5F9] max-h-[520px] flex items-center justify-center overflow-hidden border-y border-[#E2E8F0]">
           <img
             src={media[slideIdx]}
             alt="Post attachment"
@@ -139,7 +139,7 @@ export function PostCard({
               {slideIdx > 0 && (
                 <button
                   onClick={() => setSlideIdx((i) => i - 1)}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/75"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 border border-[#E2E8F0] text-[#0F172A] hover:bg-white"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -147,17 +147,17 @@ export function PostCard({
               {slideIdx < media.length - 1 && (
                 <button
                   onClick={() => setSlideIdx((i) => i + 1)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/75"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 border border-[#E2E8F0] text-[#0F172A] hover:bg-white"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               )}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 px-2.5 py-1 rounded-full bg-black/50">
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-[#E2E8F0]">
                 {media.map((_, i) => (
                   <span
                     key={i}
                     className={`w-1.5 h-1.5 rounded-full ${
-                      i === slideIdx ? 'bg-[#E64BAA]' : 'bg-white/40'
+                      i === slideIdx ? 'bg-[#2563EB]' : 'bg-[#CBD5E1]'
                     }`}
                   />
                 ))}
@@ -174,7 +174,7 @@ export function PostCard({
             <button
               onClick={() => onToggleLike(post)}
               className={`inline-flex items-center gap-1.5 text-sm transition-transform active:scale-95 ${
-                post.isLiked ? 'text-[#E64BAA]' : 'text-[#A79DBB] hover:text-white'
+                post.isLiked ? 'text-rose-600' : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
               <Heart className={`w-5 h-5 ${post.isLiked ? 'fill-current' : ''}`} />
@@ -183,7 +183,7 @@ export function PostCard({
 
             <button
               onClick={() => onOpenComments(post)}
-              className="inline-flex items-center gap-1.5 text-sm text-[#A79DBB] hover:text-white"
+              className="inline-flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0F172A]"
             >
               <MessageCircle className="w-5 h-5" />
               <span className="text-xs font-semibold">{post.comments_count || 0}</span>
@@ -191,7 +191,7 @@ export function PostCard({
 
             <button
               onClick={() => onShare(post)}
-              className="inline-flex items-center gap-1.5 text-sm text-[#A79DBB] hover:text-white"
+              className="inline-flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0F172A]"
             >
               <Share2 className="w-5 h-5" />
               <span className="text-xs font-semibold">{post.shares_count || 0}</span>
@@ -202,8 +202,8 @@ export function PostCard({
             onClick={() => onToggleBookmark(post)}
             className={`p-1.5 rounded-xl transition-colors ${
               post.isBookmarked
-                ? 'text-[#8957FF] bg-[#8957FF]/15'
-                : 'text-[#A79DBB] hover:text-white hover:bg-white/10'
+                ? 'text-[#2563EB] bg-[#EFF6FF]'
+                : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]'
             }`}
             title={post.isBookmarked ? 'Remove bookmark' : 'Save post'}
           >
@@ -212,10 +212,10 @@ export function PostCard({
         </div>
 
         {post.caption && (
-          <p className="text-sm text-white/95 leading-relaxed whitespace-pre-wrap">
+          <p className="text-sm text-[#0F172A] leading-relaxed whitespace-pre-wrap">
             <Link
               to={`/profile/${post.author?.username}`}
-              className="font-semibold text-white mr-2 hover:underline"
+              className="font-semibold text-[#0F172A] mr-2 hover:text-[#2563EB]"
             >
               @{post.author?.username}
             </Link>
@@ -229,7 +229,7 @@ export function PostCard({
               <Link
                 key={tag}
                 to={`/explore?tag=${encodeURIComponent(tag)}`}
-                className="text-xs font-medium text-[#B794FF] hover:text-[#E64BAA]"
+                className="text-xs font-medium text-[#2563EB] hover:underline"
               >
                 #{tag}
               </Link>

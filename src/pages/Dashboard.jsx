@@ -131,16 +131,16 @@ export default function Dashboard() {
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-8">
       {/* Welcome Banner */}
-      <GlassCard className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cs-neon-border">
+      <GlassCard className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D8C7FF]">
-            <Sparkles className="w-3.5 h-3.5 text-[#E64BAA]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB]">
+            <Sparkles className="w-3.5 h-3.5" />
             Welcome back, {profile?.full_name || profile?.username || 'Creator'}
           </span>
-          <h1 className="text-2xl font-display font-bold text-white mt-1">
+          <h1 className="text-2xl font-display font-bold text-[#0F172A] mt-1">
             Your ChatSphere Hub
           </h1>
-          <p className="text-xs text-[#A79DBB] mt-1">
+          <p className="text-xs text-[#64748B] mt-1">
             Jump into active conversations, share 24-hour stories, or explore trending posts &amp; reels.
           </p>
         </div>
@@ -168,11 +168,11 @@ export default function Dashboard() {
         {/* Main Feed Highlights */}
         <div className="lg:col-span-2 space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display font-semibold text-base text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#E64BAA]" />
+            <h2 className="font-display font-semibold text-base text-[#0F172A] flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#2563EB]" />
               Recent Feed Activity
             </h2>
-            <Link to="/feed" className="text-xs text-[#B794FF] hover:text-white">
+            <Link to="/feed" className="text-xs font-medium text-[#2563EB] hover:underline">
               Open full feed →
             </Link>
           </div>
@@ -181,8 +181,8 @@ export default function Dashboard() {
             <FeedSkeleton />
           ) : posts.length === 0 ? (
             <GlassCard className="p-8 text-center space-y-3">
-              <p className="text-sm font-medium text-white">No posts in your feed yet</p>
-              <p className="text-xs text-[#A79DBB]">
+              <p className="text-sm font-medium text-[#0F172A]">No posts in your feed yet</p>
+              <p className="text-xs text-[#64748B]">
                 Share your first photo or follow creators from the Explore page.
               </p>
               <div className="flex justify-center gap-2">
@@ -226,17 +226,17 @@ export default function Dashboard() {
         <div className="space-y-5">
           <GlassCard className="p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-display font-semibold text-sm text-white flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-[#8957FF]" />
+              <h3 className="font-display font-semibold text-sm text-[#0F172A] flex items-center gap-2">
+                <MessageCircle className="w-4 h-4 text-[#2563EB]" />
                 Recent Chats
               </h3>
-              <Link to="/messages" className="text-xs text-[#B794FF] hover:text-white">
+              <Link to="/messages" className="text-xs font-medium text-[#2563EB] hover:underline">
                 Open Inbox
               </Link>
             </div>
 
             {recentChats.length === 0 ? (
-              <p className="text-xs text-[#A79DBB]">
+              <p className="text-xs text-[#64748B]">
                 No conversations yet. Start chatting in Messages!
               </p>
             ) : (
@@ -245,7 +245,7 @@ export default function Dashboard() {
                   <Link
                     key={chat.id}
                     to={`/messages?chat=${chat.id}`}
-                    className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] transition-colors"
+                    className="flex items-center gap-3 p-2.5 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] hover:bg-[#F1F5F9] transition-colors"
                   >
                     <Avatar
                       src={chat.displayAvatar}
@@ -256,14 +256,14 @@ export default function Dashboard() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between items-center gap-2">
-                        <p className="text-xs font-semibold text-white truncate">
+                        <p className="text-xs font-semibold text-[#0F172A] truncate">
                           {chat.displayTitle}
                         </p>
-                        <span className="text-[10px] text-[#A79DBB]">
+                        <span className="text-[10px] text-[#64748B]">
                           {formatChatTimestamp(chat.last_message_at)}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#A79DBB] truncate">
+                      <p className="text-[11px] text-[#64748B] truncate">
                         {chat.last_message_preview || 'Open conversation'}
                       </p>
                     </div>
@@ -275,14 +275,14 @@ export default function Dashboard() {
 
           <GlassCard className="p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-display font-semibold text-sm text-white">Suggested Creators</h3>
-              <Link to="/explore" className="text-xs text-[#B794FF] hover:text-white">
+              <h3 className="font-display font-semibold text-sm text-[#0F172A]">Suggested Creators</h3>
+              <Link to="/explore" className="text-xs font-medium text-[#2563EB] hover:underline">
                 See all
               </Link>
             </div>
 
             {suggested.length === 0 ? (
-              <p className="text-xs text-[#A79DBB]">No new suggestions right now.</p>
+              <p className="text-xs text-[#64748B]">No new suggestions right now.</p>
             ) : (
               <div className="space-y-3">
                 {suggested.map((person) => (
@@ -297,10 +297,10 @@ export default function Dashboard() {
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-white truncate">
+                        <p className="text-xs font-semibold text-[#0F172A] truncate">
                           {person.full_name || person.username}
                         </p>
-                        <p className="text-[11px] text-[#A79DBB] truncate">@{person.username}</p>
+                        <p className="text-[11px] text-[#64748B] truncate">@{person.username}</p>
                       </div>
                     </Link>
                     <Button
@@ -318,7 +318,7 @@ export default function Dashboard() {
 
           <Link
             to="/reels"
-            className="block rounded-3xl p-5 cs-gradient-btn text-white space-y-1.5"
+            className="block rounded-3xl p-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white space-y-1.5 transition-colors"
           >
             <div className="flex items-center gap-2 font-display font-semibold text-sm">
               <Film className="w-4 h-4" />

@@ -58,14 +58,14 @@ export function MessageBubble({
         {/* Hover Action Toolbar */}
         {!message.is_deleted && (
           <div
-            className={`opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-1 mb-1 px-1.5 py-0.5 rounded-full cs-glass-strong border border-white/10 ${
+            className={`opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-1 mb-1 px-1.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] ${
               isOwn ? 'flex-row-reverse' : 'flex-row'
             }`}
           >
             <button
               onClick={() => onReply(message)}
               title="Reply"
-              className="p-1 text-[#A79DBB] hover:text-white rounded-full"
+              className="p-1 text-[#64748B] hover:text-[#0F172A] rounded-full"
             >
               <Reply className="w-3.5 h-3.5" />
             </button>
@@ -73,7 +73,7 @@ export function MessageBubble({
               <button
                 onClick={() => setShowReactionPicker((prev) => !prev)}
                 title="React"
-                className="p-1 text-[#A79DBB] hover:text-white rounded-full"
+                className="p-1 text-[#64748B] hover:text-[#0F172A] rounded-full"
               >
                 <Smile className="w-3.5 h-3.5" />
               </button>
@@ -81,7 +81,7 @@ export function MessageBubble({
                 <div
                   className={`absolute bottom-7 ${
                     isOwn ? 'right-0' : 'left-0'
-                  } z-20 flex items-center gap-1 px-2 py-1 rounded-full cs-glass-strong cs-neon-border`}
+                  } z-20 flex items-center gap-1 px-2 py-1 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] shadow-glass`}
                 >
                   {QUICK_EMOJIS.map((emoji) => (
                     <button
@@ -103,7 +103,7 @@ export function MessageBubble({
               <button
                 onClick={() => onEdit(message)}
                 title="Edit message"
-                className="p-1 text-[#A79DBB] hover:text-white rounded-full"
+                className="p-1 text-[#64748B] hover:text-[#0F172A] rounded-full"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>
@@ -112,7 +112,7 @@ export function MessageBubble({
               <button
                 onClick={() => onDelete(message.id)}
                 title="Delete message"
-                className="p-1 text-[#A79DBB] hover:text-rose-400 rounded-full"
+                className="p-1 text-[#64748B] hover:text-rose-600 rounded-full"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -122,27 +122,33 @@ export function MessageBubble({
 
         {/* Bubble Body */}
         <div
-          className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm ${
+          className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
             message.is_deleted
-              ? 'bg-white/[0.04] border border-white/10 italic text-[#A79DBB]'
+              ? 'bg-[#F1F5F9] border border-[#E2E8F0] italic text-[#64748B]'
               : isOwn
-              ? 'bg-gradient-to-br from-[#7B4DFF] to-[#C848B8] text-white rounded-br-md shadow-[0_6px_20px_rgba(137,87,255,0.22)]'
-              : 'bg-[#261C46]/95 border border-white/10 text-white rounded-bl-md'
+              ? 'bg-[#2563EB] text-[#FFFFFF] rounded-br-md'
+              : 'bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] rounded-bl-md'
           }`}
         >
           {showSenderName && !isOwn && (
-            <p className="text-[11px] font-semibold text-[#D4B8FF] mb-1">
+            <p className="text-[11px] font-semibold text-[#2563EB] mb-1">
               {message.sender?.full_name || message.sender?.username}
             </p>
           )}
 
           {/* Reply Preview */}
           {message.reply_to && !message.is_deleted && (
-            <div className="mb-2 pl-2.5 py-1 pr-2 rounded-xl bg-black/25 border-l-2 border-[#E64BAA] text-xs">
-              <p className="font-semibold text-[#F1B8E0]">
+            <div
+              className={`mb-2 pl-2.5 py-1 pr-2 rounded-xl text-xs border-l-2 ${
+                isOwn
+                  ? 'bg-white/15 border-white/80 text-white'
+                  : 'bg-[#FFFFFF] border-[#2563EB] text-[#0F172A]'
+              }`}
+            >
+              <p className={`font-semibold ${isOwn ? 'text-white' : 'text-[#2563EB]'}`}>
                 {message.reply_to.sender?.full_name || message.reply_to.sender?.username || 'User'}
               </p>
-              <p className="text-white/75 truncate max-w-[220px]">
+              <p className={`truncate max-w-[220px] ${isOwn ? 'text-white/85' : 'text-[#64748B]'}`}>
                 {message.reply_to.is_deleted
                   ? 'Deleted message'
                   : message.reply_to.content || `Attachment (${message.reply_to.message_type})`}
@@ -158,7 +164,7 @@ export function MessageBubble({
                 <button
                   type="button"
                   onClick={() => onPreviewImage?.(message.attachment_url)}
-                  className="block rounded-xl overflow-hidden max-w-[280px] border border-white/10"
+                  className="block rounded-xl overflow-hidden max-w-[280px] border border-[#E2E8F0]"
                 >
                   <img
                     src={message.attachment_url}
@@ -174,7 +180,7 @@ export function MessageBubble({
                   src={message.attachment_url}
                   controls
                   preload="metadata"
-                  className="rounded-xl max-w-[290px] max-h-64 border border-white/10 bg-black/40"
+                  className="rounded-xl max-w-[290px] max-h-64 border border-[#E2E8F0] bg-slate-900"
                 />
               )}
 
@@ -192,20 +198,24 @@ export function MessageBubble({
                   target="_blank"
                   rel="noreferrer"
                   download={message.attachment_name}
-                  className="flex items-center gap-3 p-2.5 rounded-xl bg-black/25 border border-white/10 hover:bg-black/35 transition-colors"
+                  className={`flex items-center gap-3 p-2.5 rounded-xl border transition-colors ${
+                    isOwn
+                      ? 'bg-white/15 border-white/25 hover:bg-white/20 text-white'
+                      : 'bg-[#FFFFFF] border-[#E2E8F0] hover:bg-[#FAFAFA] text-[#0F172A]'
+                  }`}
                 >
-                  <div className="p-2 rounded-xl bg-white/10">
-                    <FileText className="w-4 h-4 text-white" />
+                  <div className={`p-2 rounded-xl ${isOwn ? 'bg-white/20' : 'bg-[#EFF6FF] text-[#2563EB]'}`}>
+                    <FileText className="w-4 h-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium text-white truncate">
+                    <p className="text-xs font-medium truncate">
                       {message.attachment_name || 'Document'}
                     </p>
-                    <p className="text-[10px] text-white/70">
+                    <p className={`text-[10px] ${isOwn ? 'text-white/80' : 'text-[#64748B]'}`}>
                       {formatFileSize(message.attachment_size)}
                     </p>
                   </div>
-                  <Download className="w-4 h-4 text-white/80 shrink-0" />
+                  <Download className="w-4 h-4 shrink-0" />
                 </a>
               )}
 
@@ -218,14 +228,14 @@ export function MessageBubble({
           {/* Timestamp & Status */}
           <div
             className={`flex items-center gap-1 mt-1 text-[10px] ${
-              isOwn ? 'justify-end text-white/80' : 'justify-start text-[#A79DBB]'
+              isOwn ? 'justify-end text-white/85' : 'justify-start text-[#64748B]'
             }`}
           >
             {message.is_edited && !message.is_deleted && <span>edited</span>}
             <span>{formatMessageTime(message.created_at)}</span>
             {isOwn && !message.is_deleted && (
               isRead ? (
-                <CheckCheck className="w-3.5 h-3.5 text-sky-200" />
+                <CheckCheck className="w-3.5 h-3.5 text-white" />
               ) : isDelivered ? (
                 <CheckCheck className="w-3.5 h-3.5 text-white/75" />
               ) : (
@@ -244,8 +254,8 @@ export function MessageBubble({
                 onClick={() => onToggleReaction(message.id, r.emoji, r.reactedByMe)}
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border transition-colors ${
                   r.reactedByMe
-                    ? 'bg-[#8957FF]/35 border-[#8957FF]/60 text-white'
-                    : 'bg-[#21183D] border-white/10 text-[#A79DBB] hover:text-white'
+                    ? 'bg-[#EFF6FF] border-[#2563EB]/40 text-[#2563EB]'
+                    : 'bg-[#FFFFFF] border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
                 <span>{r.emoji}</span>

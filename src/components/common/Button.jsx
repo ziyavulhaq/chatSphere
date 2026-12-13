@@ -18,13 +18,14 @@ export function Button({
   };
 
   const variants = {
-    primary: 'cs-gradient-btn text-white font-semibold border border-white/10',
+    primary:
+      'bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold border border-[#2563EB] transition-colors',
     secondary:
-      'bg-[#261B47] hover:bg-[#31235A] text-white font-medium border border-white/10 transition-colors',
+      'bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-medium border border-[#E2E8F0] transition-colors',
     ghost:
-      'bg-transparent hover:bg-white/10 text-[#A79DBB] hover:text-white transition-colors',
+      'bg-transparent hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-colors',
     danger:
-      'bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/30 transition-colors',
+      'bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium border border-rose-200 transition-colors',
   };
 
   return (

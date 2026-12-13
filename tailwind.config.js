@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -17,6 +16,8 @@ export default {
           'text-primary': 'var(--cs-text-primary)',
           'text-secondary': 'var(--cs-text-secondary)',
           border: 'var(--cs-border)',
+          'bubble-in': 'var(--cs-bubble-in)',
+          'bubble-out': 'var(--cs-bubble-out)',
         },
       },
       fontFamily: {
@@ -24,13 +25,12 @@ export default {
         display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glass: '0 8px 32px rgba(6, 2, 18, 0.45)',
-        glow: '0 0 24px rgba(137, 87, 255, 0.28)',
-        'glow-pink': '0 0 24px rgba(230, 75, 170, 0.28)',
+        glass: '0 1px 3px rgba(15, 23, 42, 0.05)',
+        glow: '0 1px 2px rgba(37, 99, 235, 0.12)',
       },
       backgroundImage: {
-        'cs-gradient': 'linear-gradient(135deg, #8957FF 0%, #E64BAA 100%)',
-        'cs-gradient-soft': 'linear-gradient(135deg, rgba(137, 87, 255, 0.22) 0%, rgba(230, 75, 170, 0.18) 100%)',
+        'cs-gradient': 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+        'cs-gradient-soft': 'linear-gradient(135deg, #EFF6FF 0%, #F1F5F9 100%)',
       },
     },
   },

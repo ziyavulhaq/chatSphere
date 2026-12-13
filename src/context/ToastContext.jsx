@@ -36,10 +36,10 @@ export function ToastProvider({ children }) {
                 : Info;
             const tone =
               toast.type === 'success'
-                ? 'border-emerald-400/40 text-emerald-200'
+                ? 'border-emerald-200 text-emerald-700'
                 : toast.type === 'error'
-                ? 'border-rose-400/40 text-rose-200'
-                : 'border-[#8957FF]/40 text-white';
+                ? 'border-rose-200 text-rose-700'
+                : 'border-[#E2E8F0] text-[#2563EB]';
 
             return (
               <motion.div
@@ -47,13 +47,13 @@ export function ToastProvider({ children }) {
                 initial={{ opacity: 0, y: -12, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -12, scale: 0.96 }}
-                className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl cs-glass-strong border ${tone} shadow-glass`}
+                className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#FFFFFF] border ${tone}`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
-                <span className="text-xs font-medium flex-1">{toast.message}</span>
+                <span className="text-xs font-medium text-[#0F172A] flex-1">{toast.message}</span>
                 <button
                   onClick={() => dismiss(toast.id)}
-                  className="text-white/60 hover:text-white p-0.5"
+                  className="text-[#64748B] hover:text-[#0F172A] p-0.5"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

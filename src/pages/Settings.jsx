@@ -159,16 +159,16 @@ export default function Settings() {
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-display font-bold text-white">Settings &amp; Privacy</h1>
-        <p className="text-xs text-[#A79DBB] mt-0.5">
+        <h1 className="text-2xl font-display font-bold text-[#0F172A]">Settings &amp; Privacy</h1>
+        <p className="text-xs text-[#64748B] mt-0.5">
           Manage your ChatSphere account, visibility, security, notifications, and blocked users
         </p>
       </div>
 
       {/* Edit Account */}
       <GlassCard className="p-6 space-y-4">
-        <h2 className="font-display font-semibold text-base text-white flex items-center gap-2">
-          <User className="w-4 h-4 text-[#8957FF]" />
+        <h2 className="font-display font-semibold text-base text-[#0F172A] flex items-center gap-2">
+          <User className="w-4 h-4 text-[#2563EB]" />
           Edit Account
         </h2>
         <form onSubmit={handleSaveAccount} className="space-y-4">
@@ -207,8 +207,8 @@ export default function Settings() {
 
       {/* Privacy & Profile Visibility */}
       <GlassCard className="p-6 space-y-4">
-        <h2 className="font-display font-semibold text-base text-white flex items-center gap-2">
-          <Shield className="w-4 h-4 text-[#E64BAA]" />
+        <h2 className="font-display font-semibold text-base text-[#0F172A] flex items-center gap-2">
+          <Shield className="w-4 h-4 text-[#2563EB]" />
           Profile Visibility &amp; Privacy
         </h2>
 
@@ -248,8 +248,8 @@ export default function Settings() {
 
       {/* Notification Preferences */}
       <GlassCard className="p-6 space-y-4">
-        <h2 className="font-display font-semibold text-base text-white flex items-center gap-2">
-          <Bell className="w-4 h-4 text-[#8957FF]" />
+        <h2 className="font-display font-semibold text-base text-[#0F172A] flex items-center gap-2">
+          <Bell className="w-4 h-4 text-[#2563EB]" />
           Notification Preferences
         </h2>
 
@@ -278,8 +278,8 @@ export default function Settings() {
 
       {/* Change Password */}
       <GlassCard className="p-6 space-y-4">
-        <h2 className="font-display font-semibold text-base text-white flex items-center gap-2">
-          <KeyRound className="w-4 h-4 text-[#E64BAA]" />
+        <h2 className="font-display font-semibold text-base text-[#0F172A] flex items-center gap-2">
+          <KeyRound className="w-4 h-4 text-[#2563EB]" />
           Change Password
         </h2>
         <form onSubmit={handlePasswordChange} className="grid sm:grid-cols-2 gap-4 items-end">
@@ -307,18 +307,18 @@ export default function Settings() {
 
       {/* Blocked Users */}
       <GlassCard className="p-6 space-y-4">
-        <h2 className="font-display font-semibold text-base text-white flex items-center gap-2">
-          <Ban className="w-4 h-4 text-rose-400" />
+        <h2 className="font-display font-semibold text-base text-[#0F172A] flex items-center gap-2">
+          <Ban className="w-4 h-4 text-rose-600" />
           Blocked Users ({blockedUsers.length})
         </h2>
         {blockedUsers.length === 0 ? (
-          <p className="text-xs text-[#A79DBB]">You have not blocked any users.</p>
+          <p className="text-xs text-[#64748B]">You have not blocked any users.</p>
         ) : (
           <div className="space-y-2">
             {blockedUsers.map((row) => (
               <div
                 key={row.id}
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.04]"
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0]"
               >
                 <div className="flex items-center gap-3">
                   <Avatar
@@ -327,10 +327,10 @@ export default function Settings() {
                     size="sm"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-white">
+                    <p className="text-sm font-semibold text-[#0F172A]">
                       {row.blocked?.full_name || row.blocked?.username}
                     </p>
-                    <p className="text-xs text-[#A79DBB]">@{row.blocked?.username}</p>
+                    <p className="text-xs text-[#64748B]">@{row.blocked?.username}</p>
                   </div>
                 </div>
                 <Button
@@ -349,8 +349,8 @@ export default function Settings() {
       {/* Sign Out */}
       <GlassCard className="p-6 flex items-center justify-between">
         <div>
-          <h3 className="font-display font-semibold text-sm text-white">Session</h3>
-          <p className="text-xs text-[#A79DBB]">
+          <h3 className="font-display font-semibold text-sm text-[#0F172A]">Session</h3>
+          <p className="text-xs text-[#64748B]">
             Signed in as {user?.email || 'Not signed in'}
           </p>
         </div>
@@ -365,16 +365,16 @@ export default function Settings() {
 
 function ToggleRow({ title, description, checked, onChange }) {
   return (
-    <label className="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 cursor-pointer hover:bg-white/[0.06] transition-colors">
+    <label className="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] cursor-pointer hover:bg-[#F1F5F9] transition-colors">
       <div>
-        <p className="text-sm font-medium text-white">{title}</p>
-        {description && <p className="text-xs text-[#A79DBB] mt-0.5">{description}</p>}
+        <p className="text-sm font-medium text-[#0F172A]">{title}</p>
+        {description && <p className="text-xs text-[#64748B] mt-0.5">{description}</p>}
       </div>
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="w-4 h-4 accent-[#8957FF] shrink-0"
+        className="w-4 h-4 accent-[#2563EB] shrink-0"
       />
     </label>
   );
