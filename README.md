@@ -21,8 +21,8 @@ ChatSphere combines real-time 1-to-1 and group messaging, 24-hour ephemeral stor
    - `supabase/migrations/002_rls_and_realtime.sql` (RLS policies, atomic RPCs, Realtime publication)
    - `supabase/migrations/003_storage_buckets.sql` (Media buckets & storage RLS)
 
-4. **Configure environment variables**:
-   Copy `.env.example` to `.env` and fill in your Supabase URL and anon public key:
+4. **Configure environment variables (optional)**:
+   The app defaults to the configured public Supabase project URL and publishable key so cloning and running `npm install && npm run dev` works right away. To point to your own Supabase project instead, copy [.env.example](.env.example) to `.env` and override:
    ```env
    VITE_SUPABASE_URL=https://your-project-id.supabase.co
    VITE_SUPABASE_ANON_KEY=your-supabase-anon-public-key
