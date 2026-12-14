@@ -4,6 +4,7 @@ import { Lock, CheckCircle2 } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
 import { Input } from '../components/common/Input';
 import { Button } from '../components/common/Button';
+import { SupabaseConfigBanner } from '../components/common/SupabaseConfigBanner';
 import { updateUserPassword } from '../services/authService';
 import { useToast } from '../context/ToastContext';
 import { validatePassword } from '../utils/validators';
@@ -51,6 +52,8 @@ export default function ResetPassword() {
             Use at least 8 characters to keep your ChatSphere account secure.
           </p>
         </div>
+
+        <SupabaseConfigBanner />
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input

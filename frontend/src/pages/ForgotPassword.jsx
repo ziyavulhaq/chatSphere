@@ -4,6 +4,7 @@ import { ArrowLeft, Mail, Send } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
 import { Input } from '../components/common/Input';
 import { Button } from '../components/common/Button';
+import { SupabaseConfigBanner } from '../components/common/SupabaseConfigBanner';
 import { sendPasswordResetEmail } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
 import { validateEmail } from '../utils/validators';
@@ -21,6 +22,10 @@ export default function ForgotPassword() {
     const err = validateEmail(email);
     if (err) {
       setError(err);
+      return;
+    }
+    if (!isSupabaseConfigured) {
+      setError('Supabase is not configured. Check your environment setup.');
       return;
     }
 
@@ -46,6 +51,8 @@ export default function ForgotPassword() {
           </p>
         </div>
 
+        <SupabaseConfigBanner />
+
         {sent ? (
           <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">
             Recovery instructions sent to <span className="font-semibold text-[#0F172A]">{email}</span>.
@@ -68,7 +75,6 @@ export default function ForgotPassword() {
             <Button
               type="submit"
               loading={loading}
-              disabled={!isSupabaseConfigured}
               className="w-full"
               size="lg"
             >

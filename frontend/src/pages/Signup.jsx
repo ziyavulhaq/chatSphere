@@ -70,6 +70,10 @@ export default function Signup() {
       setError(passErr);
       return;
     }
+    if (!isSupabaseConfigured) {
+      setError('Supabase is not configured. Check your environment setup.');
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -197,6 +201,7 @@ export default function Signup() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   className="text-[#64748B] hover:text-[#0F172A]"
+                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -220,7 +225,6 @@ export default function Signup() {
             <Button
               type="submit"
               loading={submitting}
-              disabled={!isSupabaseConfigured}
               className="w-full"
               size="lg"
             >

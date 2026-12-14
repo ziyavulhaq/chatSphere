@@ -45,9 +45,12 @@ export function CreatePostModal({ isOpen, onClose, onCreated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!user) return;
     if (!caption.trim() && files.length === 0) {
       showToast('Add a caption or at least one image.', 'error');
+      return;
+    }
+    if (!user) {
+      showToast('Please sign in to publish a post.', 'error');
       return;
     }
 

@@ -236,7 +236,14 @@ export default function Reels() {
 
   const handleUploadSubmit = async (e) => {
     e.preventDefault();
-    if (!videoFile || !user) return;
+    if (!videoFile) {
+      showToast('Please select a video file.', 'error');
+      return;
+    }
+    if (!user) {
+      showToast('Please sign in to publish a reel.', 'error');
+      return;
+    }
     setUploading(true);
     try {
       const created = await createReel({

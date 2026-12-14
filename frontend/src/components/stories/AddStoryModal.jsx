@@ -35,7 +35,14 @@ export function AddStoryModal({ isOpen, onClose, onCreated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!file || !user) return;
+    if (!file) {
+      showToast('Please select a photo or video.', 'error');
+      return;
+    }
+    if (!user) {
+      showToast('Please sign in to publish a story.', 'error');
+      return;
+    }
 
     setSubmitting(true);
     try {

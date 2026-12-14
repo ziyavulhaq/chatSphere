@@ -17,7 +17,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { updateUserPassword } from '../services/authService';
 import { fetchBlockedUsers, unblockUser } from '../services/reelsExploreService';
-import { validatePassword, validateUsername } from '../utils/validators';
+import { validatePassword, validateUsername, validateWebsiteUrl } from '../utils/validators';
 
 export default function Settings() {
   const { user, profile, patchProfile, signOut, isSupabaseConfigured } = useAuth();
@@ -82,9 +82,18 @@ export default function Settings() {
 
   const handleSaveAccount = async (e) => {
     e.preventDefault();
+    if (!user) {
+      showToast('Please sign in to save account settings.', 'error');
+      return;
+    }
     const userErr = validateUsername(account.username);
     if (userErr) {
       showToast(userErr, 'error');
+      return;
+    }
+    const urlErr = validateWebsiteUrl(account.website);
+    if (urlErr) {
+      showToast(urlErr, 'error');
       return;
     }
 
@@ -156,6 +165,8 @@ export default function Settings() {
     navigate('/login');
   };
 
+  const controlsDisabled = !isSupabaseConfigured || !user;
+
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
       <div>
@@ -186,6 +197,7 @@ export default function Settings() {
           </div>
           <Input
             label="Website"
+            type="url"
             placeholder="https://yoursite.com"
             value={account.website}
             onChange={(e) => setAccount({ ...account, website: e.target.value })}
@@ -197,7 +209,7 @@ export default function Settings() {
             onChange={(e) => setAccount({ ...account, bio: e.target.value })}
           />
           <div className="flex justify-end">
-            <Button type="submit" loading={savingAccount} disabled={!isSupabaseConfigured}>
+            <Button type="submit" loading={savingAccount} disabled={controlsDisabled}>
               <Save className="w-4 h-4" />
               Save Account
             </Button>
@@ -217,6 +229,7 @@ export default function Settings() {
             title="Private Account"
             description="Only approved followers can view your posts, stories, and reels."
             checked={privacy.is_private}
+            disabled={controlsDisabled}
             onChange={(val) => {
               const next = { ...privacy, is_private: val };
               setPrivacy(next);
@@ -227,6 +240,7 @@ export default function Settings() {
             title="Show Online Status"
             description="Let contacts see when you are active on ChatSphere."
             checked={privacy.show_online_status}
+            disabled={controlsDisabled}
             onChange={(val) => {
               const next = { ...privacy, show_online_status: val };
               setPrivacy(next);
@@ -237,6 +251,7 @@ export default function Settings() {
             title="Read Receipts"
             description="Display read indicators when you open incoming messages."
             checked={privacy.show_read_receipts}
+            disabled={controlsDisabled}
             onChange={(val) => {
               const next = { ...privacy, show_read_receipts: val };
               setPrivacy(next);
@@ -266,6 +281,7 @@ export default function Settings() {
               key={key}
               title={label}
               checked={Boolean(notifPrefs[key])}
+              disabled={controlsDisabled}
               onChange={(val) => {
                 const next = { ...notifPrefs, [key]: val };
                 setNotifPrefs(next);
@@ -298,7 +314,7 @@ export default function Settings() {
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
           <div className="sm:col-span-2 flex justify-end">
-            <Button type="submit" loading={savingPassword} disabled={!isSupabaseConfigured}>
+            <Button type="submit" loading={savingPassword} disabled={controlsDisabled}>
               Update Password
             </Button>
           </div>
@@ -363,9 +379,13 @@ export default function Settings() {
   );
 }
 
-function ToggleRow({ title, description, checked, onChange }) {
+function ToggleRow({ title, description, checked, disabled = false, onChange }) {
   return (
-    <label className="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] cursor-pointer hover:bg-[#F1F5F9] transition-colors">
+    <label
+      className={`flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E2E8F0] transition-colors ${
+        disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:bg-[#F1F5F9]'
+      }`}
+    >
       <div>
         <p className="text-sm font-medium text-[#0F172A]">{title}</p>
         {description && <p className="text-xs text-[#64748B] mt-0.5">{description}</p>}
@@ -373,8 +393,9 @@ function ToggleRow({ title, description, checked, onChange }) {
       <input
         type="checkbox"
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="w-4 h-4 accent-[#2563EB] shrink-0"
+        className="w-4 h-4 accent-[#2563EB] shrink-0 disabled:cursor-not-allowed"
       />
     </label>
   );

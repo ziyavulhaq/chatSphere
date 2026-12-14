@@ -44,6 +44,10 @@ export default function Login() {
       setError('Please enter your password.');
       return;
     }
+    if (!isSupabaseConfigured) {
+      setError('Supabase is not configured. Check your environment setup.');
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -189,7 +193,6 @@ export default function Login() {
             <Button
               type="submit"
               loading={submitting}
-              disabled={!isSupabaseConfigured}
               className="w-full"
               size="lg"
             >

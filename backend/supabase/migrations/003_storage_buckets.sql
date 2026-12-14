@@ -49,5 +49,4 @@ create policy "Users delete own media"
   on storage.objects for delete
   using (
     auth.uid() is not null
-    and (storage.foldername(name))[1] = auth.uid()::text
-  );
+    and (storage.foldername(name))[1] = auth.uid()::text);

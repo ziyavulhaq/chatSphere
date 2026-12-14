@@ -41,7 +41,24 @@ export function validatePassword(password) {
   if (!password || password.length < 8) {
     return 'Password must be at least 8 characters long.';
   }
+  if (!password.trim()) {
+    return 'Password cannot consist only of spaces.';
+  }
   return null;
+}
+
+export function validateWebsiteUrl(url) {
+  const clean = (url || '').trim();
+  if (!clean) return null;
+  try {
+    const parsed = new URL(clean);
+    if (!['http:', 'https:'].includes(parsed.protocol)) {
+      return 'Website URL must start with http:// or https://.';
+    }
+    return null;
+  } catch {
+    return 'Please enter a valid website URL (e.g. https://example.com).';
+  }
 }
 
 export function validateUploadFile(file, kind = 'any') {

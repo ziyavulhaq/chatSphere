@@ -29,16 +29,15 @@ function FullScreenSpinner() {
 }
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated, loading, isSupabaseConfigured } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
     return <FullScreenSpinner />;
   }
 
-  // Enforce real Supabase session auth whenever configured.
-  // When credentials are absent, allow viewing the UI shell with explicit setup banners.
-  if (isSupabaseConfigured && !isAuthenticated) {
+  // Enforce authentication consistently on protected routes.
+  if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
@@ -112,7 +111,12 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <ToastProvider>
         <AuthProvider>
           <AppRoutes />

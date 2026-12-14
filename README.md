@@ -1,40 +1,63 @@
 # ChatSphere — Full-Stack Social Messaging & Discovery Platform
 
-ChatSphere combines real-time 1-to-1 and group messaging, 24-hour ephemeral stories, an Instagram-style social feed, vertical reels, creator discovery, live notifications, and privacy controls in a deep-violet glassmorphic interface.
+ChatSphere is organized into separate `frontend/` (React + Vite for **Vercel**) and `backend/` (Express API + Supabase SQL migrations for **Render**) directories.
 
-## Tech Stack
-- **Frontend**: React 18, Vite, Tailwind CSS, Lucide React, Framer Motion, React Router
-- **Backend**: Supabase (Authentication, PostgreSQL, Realtime, Storage, Row-Level Security)
-- **Deployment**: Vercel (`vercel.json` SPA rewrites included)
+## Repository Structure
 
-## Setup & Supabase Configuration
+```text
+├── frontend/                  # React 18 + Vite + Tailwind CSS (Deploy to Vercel)
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── vercel.json
+│   └── vite.config.js
+├── backend/                   # Node.js + Express API + Supabase Migrations (Deploy to Render)
+│   ├── supabase/migrations/
+│   │   ├── 001_initial_schema.sql
+│   │   ├── 002_rls_and_realtime.sql
+│   │   └── 003_storage_buckets.sql
+│   ├── package.json
+│   └── server.js
+└── render.yaml                # Render Blueprint configuration
+```
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+---
 
-2. **Create a free Supabase project** at [supabase.com](https://supabase.com).
+## Local Development
 
-3. **Run the SQL migrations** in the Supabase SQL Editor in order:
-   - `supabase/migrations/001_initial_schema.sql` (18 core tables + triggers + indexes)
-   - `supabase/migrations/002_rls_and_realtime.sql` (RLS policies, atomic RPCs, Realtime publication)
-   - `supabase/migrations/003_storage_buckets.sql` (Media buckets & storage RLS)
+### 1. Frontend (`frontend/`)
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-4. **Configure environment variables (optional)**:
-   The app defaults to the configured public Supabase project URL and publishable key so cloning and running `npm install && npm run dev` works right away. To point to your own Supabase project instead, copy [.env.example](.env.example) to `.env` and override:
-   ```env
-   VITE_SUPABASE_URL=https://your-project-id.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-supabase-anon-public-key
-   VITE_APP_URL=http://localhost:5173
-   ```
+### 2. Backend (`backend/`)
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-5. **Run locally**:
-   ```bash
-   npm run dev
-   ```
+---
 
-6. **Build for production**:
-   ```bash
-   npm run build
-   ```
+## Deployment
+
+### Host Frontend on Vercel
+1. Import this GitHub repository in [Vercel](https://vercel.com).
+2. Set **Root Directory** to `frontend`.
+3. Vercel automatically detects Vite (`npm run build`, output `dist`, SPA rewrites via `frontend/vercel.json`).
+4. Optional Environment Variables in Vercel:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_APP_URL` (your deployed `https://...vercel.app` URL)
+
+### Host Backend on Render
+1. Create a new **Web Service** on [Render](https://render.com) connected to this repository (or use `render.yaml`).
+2. Set **Root Directory** to `backend`.
+3. Set **Build Command** to `npm install` and **Start Command** to `npm start`.
+4. Set **Health Check Path** to `/health`.
+5. Add Environment Variable:
+   - `CORS_ORIGIN` = your deployed Vercel URL (e.g., `https://chatsphere.vercel.app`)
